@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>FinTrack «Olive»&nbsp;— дизайн-гайд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ FinTrack «Olive» Design Guide&nbsp;— Material You ============ */
+@page { size: 720px 1020px; margin: 0; }
+
+:root{
+  --primary:#566935; --on-primary:#FFFFFF;
+  --primary-container:#DCE9B7; --on-primary-container:#1E2703;
+  --secondary:#5E6351; --secondary-container:#E3E8D3; --on-secondary-container:#1A1C10;
+  --tertiary:#7B5839; --tertiary-container:#FFDCC1; --on-tertiary-container:#2B1606;
+  --error:#AE4A3E; --error-container:#FFDAD4; --on-error-container:#410E02;
+  --bg:#F9F8EF; --surface-low:#F3F2E6; --surface:#EDEDE0; --surface-high:#E7E7DA; --surface-highest:#E2E2D5;
+  --on-surface:#1C1D14; --on-surface-variant:#46483A; --outline:#777A6A; --outline-variant:#C6C9B3;
+  --income:#566935; --expense:#AE4A3E; --transfer:#58677E;
+}
+*{ box-sizing:border-box; }
+html, body{ margin:0; padding:0; width:720px; background:var(--bg); color:var(--on-surface);
+  font-family:'Roboto','Noto Sans','DejaVu Sans',sans-serif; font-size:14.5px; line-height:1.62; }
+body{ overflow-wrap:break-word; }
+p{ margin:0 0 11px; text-align:justify; line-break:strict; }
+b{ font-weight:700; }
+.mono{ font-family:'Roboto Mono','DejaVu Sans Mono',monospace; font-variant-numeric:tabular-nums; }
+.num{ font-variant-numeric:tabular-nums; }
+
+@media screen{
+  html{ height:auto; display:flex; justify-content:center; background:#DDDCC9; }
+  body{ margin:20px auto; box-shadow:0 12px 50px rgba(28,29,20,.25); }
+}
+
+/* ---------- Обложка ---------- */
+.cover{
+  width:720px; height:1020px; position:relative;
+  break-after:page; overflow:hidden;
+}
+.cover .bg{ position:absolute; inset:0; overflow:hidden; z-index:1; }
+.cover .rshape{ position:absolute; border-radius:32px; background:#566935; opacity:.05; }
+.cover .r2{ width:96px; height:96px; right:56px; top:64px; transform:rotate(-12deg); }
+.cover .bar{ position:absolute; left:58px; top:120px; bottom:120px; width:6px; border-radius:6px;
+  background:var(--primary); z-index:2; }
+.cover .content{ position:absolute; inset:0; z-index:3; }
+.cover .kicker{ position:absolute; left:130px; top:138px; font-size:12.5px; font-weight:500;
+  letter-spacing:3.2px; color:var(--primary); opacity:.75; text-transform:uppercase; }
+.cover .hero{ position:absolute; left:130px; top:196px; font-size:66px; font-weight:900; line-height:1.04;
+  letter-spacing:-1.5px; color:var(--on-surface); max-width:400px; }
+.cover .ver{ position:absolute; left:130px; top:286px; font-size:21px; font-weight:300; color:var(--primary); }
+.cover .summary{ position:absolute; left:130px; top:352px; max-width:310px; font-size:15.5px; line-height:1.65;
+  color:var(--on-surface); opacity:.88; text-align:left; }
+.cover .chipsrow{ position:absolute; left:130px; top:648px; display:flex; gap:8px; flex-wrap:wrap; max-width:320px; }
+.cover .chip{ display:inline-block; border:1px solid var(--outline-variant); border-radius:999px;
+  padding:6px 13px; font-size:11.5px; font-weight:500; color:var(--on-surface-variant); background:var(--surface-low); }
+.cover .phone{ position:absolute; right:64px; top:250px; width:150px; border-radius:14px;
+  box-shadow:0 18px 44px rgba(28,29,20,.22); transform:rotate(4deg); overflow:hidden; }
+.cover .phone img{ display:block; width:150px; }
+.cover .meta{ position:absolute; left:130px; top:748px; font-size:13.5px; line-height:2.0; color:var(--on-surface-variant); }
+.cover .meta b{ color:var(--on-surface); font-weight:500; }
+.cover .footer{ position:absolute; left:130px; bottom:96px; font-size:11.5px; letter-spacing:2.6px;
+  color:var(--on-surface-variant); opacity:.65; text-transform:uppercase; }
+
+/* ---------- Основной поток ---------- */
+.main-content{ padding:56px 64px 44px 64px; }
+.chapter-header{ break-after:avoid; break-inside:avoid; margin-top:26px; }
+.chapter-header:first-child{ margin-top:0; }
+.chap-tag{ font-size:11px; font-weight:700; letter-spacing:2.4px; color:var(--primary); text-transform:uppercase; }
+.chap-title{ font-size:25px; font-weight:700; letter-spacing:-.3px; margin:4px 0 10px; line-height:1.2; }
+.chap-divider{ height:3px; width:64px; border-radius:2px; background:var(--primary); margin-bottom:16px; }
+h3{ font-size:16px; font-weight:700; margin:20px 0 8px; break-after:avoid; }
+.lead{ font-size:15.5px; color:var(--on-surface); }
+
+/* Карточки-фигуры и компоненты */
+.card{ background:var(--surface-low); border-radius:20px; padding:16px 18px; margin:0 0 14px;
+  break-inside:avoid; }
+.figure{ break-inside:avoid; margin:4px 0 14px; background:var(--surface-low); border-radius:20px; padding:14px; }
+.figgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.figgrid .figure{ margin:0; }
+.figgrid.dark img{ max-height:470px; width:auto; margin:0 auto; }
+.figure img{ display:block; width:100%; max-width:100%; height:auto; max-height:660px; margin:0 auto; }
+figcaption{ font-size:12px; color:var(--on-surface-variant); margin-top:8px; text-align:center; line-height:1.45; }
+figcaption b{ color:var(--on-surface); font-weight:700; }
+
+/* Таблицы */
+table{ width:100%; border-collapse:collapse; margin:6px 0 14px; break-inside:avoid; font-size:12.5px; }
+thead{ display:table-header-group; }
+th{ background:var(--surface-highest); color:var(--on-surface); font-weight:700; text-align:left;
+  padding:8px 10px; border-radius:8px 8px 0 0; }
+td{ padding:7px 10px; border-bottom:1px solid var(--outline-variant); vertical-align:top; }
+tr{ break-inside:avoid; }
+tr:last-child td{ border-bottom:none; }
+td.sw{ padding:5px 10px; }
+.swatch{ width:100%; height:20px; border-radius:6px; }
+
+/* Свотчи палитры */
+.pal{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:8px 0 14px; }
+.pal .p{ break-inside:avoid; }
+.pal .box{ height:52px; border-radius:12px; border:1px solid rgba(28,29,20,.08); }
+.pal .nm{ font-size:10.5px; font-weight:700; margin-top:5px; }
+.pal .hx{ font-size:10px; color:var(--on-surface-variant); font-family:'Roboto Mono',monospace; }
+
+/* Живая галерея компонентов (Material You) */
+.demo{ background:#fff0; }
+.demo .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+.btn{ display:inline-block; border-radius:999px; padding:10px 22px; font-size:13px; font-weight:500;
+  text-align:center; }
+.btn.filled{ background:var(--primary); color:#fff; box-shadow:0 1px 3px rgba(28,29,20,.25); }
+.btn.tonal{ background:var(--secondary-container); color:var(--on-secondary-container); }
+.btn.outlined{ border:1px solid var(--outline); color:var(--primary); }
+.chip{ display:inline-block; border:1px solid var(--outline-variant); border-radius:999px;
+  padding:7px 14px; font-size:12.5px; font-weight:500; color:var(--on-surface-variant); background:var(--bg); }
+.chip.on{ background:var(--secondary-container); color:var(--on-secondary-container); border-color:transparent; }
+.seg{ display:inline-flex; background:var(--surface); border-radius:999px; padding:4px; }
+.seg span{ display:inline-block; border-radius:999px; padding:7px 16px; font-size:12.5px; font-weight:500;
+  color:var(--on-surface-variant); }
+.seg .on{ background:var(--secondary-container); color:var(--on-secondary-container); }
+.prog{ height:10px; border-radius:999px; background:var(--surface-highest); overflow:hidden; flex:1; min-width:120px; }
+.prog i{ display:block; height:100%; border-radius:999px; background:var(--primary); }
+.prog.warn i{ background:var(--tertiary); }
+.prog.over i{ background:var(--error); }
+.badges .bd{ display:inline-block; border-radius:6px; padding:3px 8px; font-size:10.5px; font-weight:700;
+  letter-spacing:.6px; text-transform:uppercase; }
+.bd.hi{ background:var(--primary-container); color:var(--on-primary-container); }
+.bd.err{ background:var(--error-container); color:var(--on-error-container); }
+.bd.plain{ background:var(--secondary-container); color:var(--on-secondary-container); }
+.sw{ position:relative; width:52px; height:30px; border-radius:999px; background:var(--primary); flex:0 0 52px; }
+.sw::after{ content:''; position:absolute; left:25px; top:50%; transform:translateY(-50%);
+  width:21px; height:21px; border-radius:50%; background:#fff; }
+.fabico{ width:54px; height:54px; border-radius:18px; background:var(--primary); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:300;
+  box-shadow:0 4px 12px rgba(86,105,53,.35); }
+.txf{ display:flex; align-items:center; gap:10px; background:var(--surface-high); border-radius:999px;
+  padding:11px 16px; font-size:12.5px; color:var(--on-surface-variant); flex:1; min-width:150px; }
+.txf svg{ width:17px; height:17px; }
+.demolbl{ font-size:11px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--on-surface-variant); margin:14px 0 2px; }
+
+/* Спецификации-строки */
+.specline{ display:flex; gap:10px; align-items:center; margin:8px 0; font-size:12.5px; color:var(--on-surface-variant); }
+.specline .k{ font-family:'Roboto Mono',monospace; font-size:11px; background:var(--surface); border-radius:6px;
+  padding:3px 8px; color:var(--on-surface); white-space:nowrap; }
+
+/* Списки */
+ul{ margin:4px 0 12px; padding-left:20px; }
+li{ margin-bottom:5px; break-inside:avoid; }
+ul.tight li{ margin-bottom:3px; }
+
+/* Заметка */
+.note{ background:var(--secondary-container); color:var(--on-secondary-container); border-radius:16px;
+  padding:13px 16px; font-size:12.5px; line-height:1.55; margin:2px 0 14px; break-inside:avoid; }
+.note b{ font-weight:700; }
+
+/* Диаграмма IA */
+.iadiagram{ width:100%; margin:4px 0 6px; }
+.iadiagram text{ font-family:'Roboto','DejaVu Sans',sans-serif; }
+
+/* ---------- Закрытие ---------- */
+.ending{ width:720px; height:1020px; break-before:page; position:relative; overflow:hidden;
+  background:var(--bg); }
+.ending .inner{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; padding:0 80px; }
+.ending .arc{ position:absolute; left:96px; top:88px; width:120px; height:120px; border-radius:40px;
+  background:#566935; opacity:.05; transform:rotate(18deg); }
+.ending .kicker{ font-size:12px; letter-spacing:3px; color:var(--primary); text-transform:uppercase;
+  font-weight:700; margin-bottom:18px; }
+.ending .big{ font-size:34px; font-weight:900; letter-spacing:-.5px; line-height:1.25; margin-bottom:14px; }
+.ending .sub{ font-size:14px; color:var(--on-surface-variant); max-width:420px; line-height:1.7; }
+.ending .foot{ position:absolute; bottom:96px; left:0; right:0; text-align:center; font-size:11.5px;
+  letter-spacing:2.6px; color:var(--on-surface-variant); opacity:.65; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<!-- ================= ОБЛОЖКА ================= -->
+<div class="cover">
+  <div class="bg">
+    <div class="rshape r2"></div>
+  </div>
+  <div class="bar"></div>
+  <div class="content">
+    <div class="kicker">Дизайн-концепция · Material You</div>
+    <div class="hero">FinTrack</div>
+    <div class="ver">Olive · версия 4.0</div>
+    <div class="summary">
+      Новая визуальная система для трекера личных финансов: спокойная песочно-оливковая палитра,
+      мягкие формы Material 3 и радикально новый каркас интерфейса из трёх хабов с центральной
+      кнопкой добавления операций. Концепция охватывает главный экран, форму добавления операции,
+      цели, бюджеты и календарь&nbsp;— в светлой и тёмной темах.
+    </div>
+    <div class="chipsrow">
+      <span class="chip">Material You</span><span class="chip">Roboto</span><span class="chip">Радиус 24dp</span>
+      <span class="chip">3 хаба + FAB</span><span class="chip">Light / Dark</span>
+    </div>
+    <div class="meta">
+      <b>Платформа:</b> Android · Java · Material Components 1.12<br>
+      <b>Решение:</b> радикальный UX-редизайн&nbsp;— новый каркас навигации<br>
+      <b>Дата:</b> ноябрь 2026 · для репозитория fintrack-demo/FinTrack
+    </div>
+    <div class="phone"><img src="mockups/FinTrack_view_home.png" alt="Главный экран FinTrack Olive"></div>
+    <div class="footer">FinTrack Olive · Design Guide · 2026</div>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- ================= 1. КОНЦЕПЦИЯ ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 1</div>
+    <div class="chap-title">Концепция и принципы</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">FinTrack&nbsp;— приватное приложение: все данные живут в локальной базе SQLite,
+  анализ выполняется на устройстве, а внешние сервисы не нужны для повседневных сценариев.
+  Такой продукт заслуживает визуальный язык, который не давит и не «продаёт», а помогает
+  спокойно смотреть на собственные деньги. Поэтому за основу взят <b>Material You</b> —
+  дизайн-система Android 12+ с тёплой, низкой насыщенности палитрой, крупными скруглениями
+  и тон-на-тон композицией карточек.</p>
+
+  <p>Стиль «песочно-оливковый» (кодовое имя <b>Olive</b>) строится вокруг одного семейства
+  оливково-зелёных тонов и тёплого песочного фона. Доходы наследуют оливковый акцент,
+  расходы&nbsp;— приглушённую терракоту, переводы&nbsp;— нейтральный серо-синий. Ни один элемент
+  интерфейса не кричит: деньги&nbsp;— предмет, где спокойствие важнее яркости.</p>
+
+  <h3>Четыре принципа системы</h3>
+  <div class="card">
+    <ul class="tight">
+      <li><b>Спокойная палитра.</b> Большие площади&nbsp;— фон и карточки&nbsp;— почти без насыщения; цвет
+      остаётся для акцентов малой площади: FAB, прогресс-бары, бейджи и суммы.</li>
+      <li><b>Живые, но сдержанные формы.</b> Радиус 24dp для карточек, полностью круглые кнопки
+      и чипы, шит с верхним радиусом 28dp&nbsp;— «мягкость» без игрушечности.</li>
+      <li><b>Контент&nbsp;— герой.</b> Карточки-контейнеры на тон светлее фона заменяют рамки и тени;
+      иерархию держит типографика и плотность, а не декор.</li>
+      <li><b>Данные остаются на устройстве.</b> Никаких «облачных» метафор и агрессивных
+      акцентов: локальность и приватность транслируются визуальным спокойствием.</li>
+    </ul>
+  </div>
+
+  <h3>Что меняется относительно v3.0</h3>
+  <table>
+    <thead><tr><th style="width:44%">FinTrack v3.0 (сейчас)</th><th>Olive 4.0 (концепция)</th></tr></thead>
+    <tbody>
+      <tr><td>Навигация через меню и список активностей</td><td>Три хаба на нижней панели + центральная FAB + «Ещё»</td></tr>
+      <tr><td>Вертикальный список счетов</td><td>Сетка счетов 2×2 с цветными иконками и балансами</td></tr>
+      <tr><td>Добавление операции&nbsp;— отдельный экран из меню</td><td>FAB открывает шит с сегментом «Расход / Доход / Перевод» и клавиатурой суммы</td></tr>
+      <tr><td>Стандартные Material Components без темы</td><td>Полноценная Material 3 тема: тональная палитра, shape-система, states</td></tr>
+      <tr><td>Дашборд из виджетов с настройкой порядка</td><td>Единый поток Обзора с фиксированной иерархией «баланс → прогноз → бюджет → счета → операции»</td></tr>
+      <tr><td>Только светлая тема</td><td>Парные палитры light/dark и динамические цвета Android 12+</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================= 2. АРХИТЕКТУРА ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 2</div>
+    <div class="chap-title">Информационная архитектура</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Радикальное решение: приложение перестаёт быть «списком экранов» и становится
+  <b>тремя хабами</b>&nbsp;— Учёт, Аналитика, Планирование,&nbsp;— с центральной кнопкой добавления операции
+  и разделом «Ещё» для сервисных функций. Максимум два уровня вложенности: хаб → вкладка.
+  Горизонтальный свайп переключает вкладки активного хаба, тап по нижней панели&nbsp;— хаб.</p>
+
+  <div class="figure">
+    <svg class="iadiagram" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#566935" stroke-width="1.4" fill="#EDEDE0">
+        <rect x="6"   y="22" width="102" height="44" rx="14"/>
+        <rect x="120" y="22" width="102" height="44" rx="14"/>
+        <rect x="234" y="14" width="92"  height="60" rx="18" fill="#566935"/>
+        <rect x="336" y="22" width="102" height="44" rx="14"/>
+        <rect x="450" y="22" width="102" height="44" rx="14"/>
+      </g>
+      <g fill="#1C1D14" font-size="13" font-weight="500" text-anchor="middle">
+        <text x="57"  y="49">Учёт</text>
+        <text x="171" y="49">Аналитика</text>
+        <text x="280" y="49" fill="#FFFFFF" font-weight="700">+</text>
+        <text x="387" y="49">Планирование</text>
+        <text x="501" y="49">Ещё</text>
+      </g>
+      <g stroke="#777A6A" stroke-width="1" stroke-dasharray="3 3">
+        <line x1="57"  y1="66" x2="57"  y2="92"/>
+        <line x1="171" y1="66" x2="171" y2="92"/>
+        <line x1="280" y1="74" x2="280" y2="92"/>
+        <line x1="387" y1="66" x2="387" y2="92"/>
+        <line x1="501" y1="66" x2="501" y2="92"/>
+      </g>
+      <g fill="#E3E8D3" stroke="#C6C9B3" stroke-width="1">
+        <rect x="6"   y="92" width="102" height="104" rx="14"/>
+        <rect x="120" y="92" width="102" height="104" rx="14"/>
+        <rect x="234" y="92" width="92"  height="104" rx="14"/>
+        <rect x="336" y="92" width="102" height="104" rx="14"/>
+        <rect x="450" y="92" width="102" height="104" rx="14"/>
+      </g>
+      <g fill="#46483A" font-size="11" text-anchor="middle">
+        <text x="57"  y="116">Обзор</text><text x="57" y="140">Календарь</text><text x="57" y="164">Операции</text>
+        <text x="171" y="116">Сводка</text><text x="171" y="140">Категории</text><text x="171" y="164">AI-инсайты</text>
+        <text x="280" y="116" fill="#7B5839">Шит:</text><text x="280" y="140">Расход</text><text x="280" y="160">Доход</text><text x="280" y="180">Перевод</text>
+        <text x="387" y="116">Цели</text><text x="387" y="140">Бюджеты</text><text x="387" y="164">Регулярные</text>
+        <text x="501" y="116">Счета</text><text x="501" y="140">Безопасность</text><text x="501" y="164">Backup · CSV</text>
+      </g>
+      <g fill="#777A6A" font-size="10.5" text-anchor="middle">
+        <text x="57"  y="212">вкладки + свайп</text>
+        <text x="171" y="212">периоды</text>
+        <text x="280" y="212">клавиатура суммы</text>
+        <text x="387" y="212">вкладки + свайп</text>
+        <text x="501" y="212">список</text>
+      </g>
+      <g fill="#566935" font-size="10.5" font-weight="700" text-anchor="middle">
+        <text x="280" y="240">Нижняя панель · Material 3 NavigationBar + центральная FAB</text>
+      </g>
+    </svg>
+    <figcaption><b>Рис. 1.</b> Каркас навигации Olive: три хаба, центральная FAB и «Ещё»</figcaption>
+  </div>
+
+  <p>Каждый раздел текущего приложения получил точное место в новой карте. Это позволяет
+  провести миграцию без потери функций: ни одна активность v3.0 не «исчезает», меняется
+  только точка входа и обёртка.</p>
+
+  <table>
+    <thead><tr><th style="width:46%">Раздел FinTrack v3.0</th><th>Новое место в Olive 4.0</th></tr></thead>
+    <tbody>
+      <tr><td>MainActivity&nbsp;— дашборд с виджетами</td><td>Учёт → Обзор</td></tr>
+      <tr><td>CalendarActivity</td><td>Учёт → Календарь</td></tr>
+      <tr><td>SearchTransactionsActivity и фильтры</td><td>Учёт → Операции</td></tr>
+      <tr><td>AddTransactionActivity</td><td>FAB → шит «Добавление операции»</td></tr>
+      <tr><td>AnalysisActivity, MoneyFlowActivity, BalanceHistoryActivity</td><td>Аналитика → Сводка / Категории</td></tr>
+      <tr><td>FinancialIntelligenceActivity</td><td>Аналитика → AI-инсайты (и ярлык в «Ещё»)</td></tr>
+      <tr><td>GoalActivity, BudgetsActivity, RecurringActivity</td><td>Планирование → Цели / Бюджеты / Регулярные</td></tr>
+      <tr><td>Accounts, Categories, Favorites, Backup, CSV, Security, Settings</td><td>Ещё (список сервисов)</td></tr>
+      <tr><td>LockScreenActivity, BiometricPrompt</td><td>Без изменений&nbsp;— блокировка поверх любого хаба</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Почему это работает.</b> 80% сессий в трекере&nbsp;— «добавить операцию» и
+  «взглянуть на баланс». FAB в центре нижней панели делает первое действие доступным из любого
+  хаба одним касанием, а Обзор отвечает на второе за один свайп. Закон Хика: выбор из трёх
+  хабов быстрее, чем выбор из десяти пунктов меню.</div>
+
+  <!-- ================= 3. ЦВЕТ ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 3</div>
+    <div class="chap-title">Цветовая система</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Палитра построена по модели Material 3: пять тоновых ролей (primary, secondary,
+  tertiary, error, neutral) с контейнерными парами «фон-надпись» и четырьмя уровнями поверхности.
+  Источник тона&nbsp;— олива (#566935): тёплый, заземлённый цвет, который не ассоциируется с
+  долгами и ставками. Правило распределения: 60%&nbsp;— фоновые поверхности, 30%&nbsp;— контейнеры,
+  10%&nbsp;— акценты.</p>
+
+  <h3>Светлая тема</h3>
+  <div class="pal">
+    <div class="p"><div class="box" style="background:#566935"></div><div class="nm">Primary</div><div class="hx">#566935</div></div>
+    <div class="p"><div class="box" style="background:#DCE9B7"></div><div class="nm">Primary container</div><div class="hx">#DCE9B7</div></div>
+    <div class="p"><div class="box" style="background:#5E6351"></div><div class="nm">Secondary</div><div class="hx">#5E6351</div></div>
+    <div class="p"><div class="box" style="background:#E3E8D3"></div><div class="nm">Secondary container</div><div class="hx">#E3E8D3</div></div>
+    <div class="p"><div class="box" style="background:#7B5839"></div><div class="nm">Tertiary</div><div class="hx">#7B5839</div></div>
+    <div class="p"><div class="box" style="background:#FFDCC1"></div><div class="nm">Tertiary container</div><div class="hx">#FFDCC1</div></div>
+    <div class="p"><div class="box" style="background:#AE4A3E"></div><div class="nm">Error / расход</div><div class="hx">#AE4A3E</div></div>
+    <div class="p"><div class="box" style="background:#F9F8EF; border:1px solid #C6C9B3"></div><div class="nm">Background</div><div class="hx">#F9F8EF</div></div>
+  </div>
+
+  <h3>Тёмная тема</h3>
+  <div class="pal">
+    <div class="p"><div class="box" style="background:#BFCF9B"></div><div class="nm">Primary</div><div class="hx">#BFCF9B</div></div>
+    <div class="p"><div class="box" style="background:#404D1C"></div><div class="nm">Primary container</div><div class="hx">#404D1C</div></div>
+    <div class="p"><div class="box" style="background:#C7CBB4"></div><div class="nm">Secondary</div><div class="hx">#C7CBB4</div></div>
+    <div class="p"><div class="box" style="background:#454A37"></div><div class="nm">Secondary container</div><div class="hx">#454A37</div></div>
+    <div class="p"><div class="box" style="background:#E9BE99"></div><div class="nm">Tertiary</div><div class="hx">#E9BE99</div></div>
+    <div class="p"><div class="box" style="background:#5D422C"></div><div class="nm">Tertiary container</div><div class="hx">#5D422C</div></div>
+    <div class="p"><div class="box" style="background:#FFB4AA"></div><div class="nm">Error / расход</div><div class="hx">#FFB4AA</div></div>
+    <div class="p"><div class="box" style="background:#13140D"></div><div class="nm">Background</div><div class="hx">#13140D</div></div>
+  </div>
+
+  <h3>Семантика финансовых величин</h3>
+  <table>
+    <thead><tr><th style="width:26%">Смысл</th><th>Светлая</th><th>Тёмная</th><th>Где используется</th></tr></thead>
+    <tbody>
+      <tr><td>Доход (+)</td><td class="sw"><div class="swatch" style="background:#566935"></div></td><td class="sw"><div class="swatch" style="background:#BFCF9B"></div></td><td>Суммы доходов, бары «Доходы», бейджи роста</td></tr>
+      <tr><td>Расход (−)</td><td class="sw"><div class="swatch" style="background:#AE4A3E"></div></td><td class="sw"><div class="swatch" style="background:#FFB4AA"></div></td><td>Суммы расходов, превышения бюджетов, долг по карте</td></tr>
+      <tr><td>Перевод</td><td class="sw"><div class="swatch" style="background:#58677E"></div></td><td class="sw"><div class="swatch" style="background:#B5C6DE"></div></td><td>Транзакции TRANSFER между счетами</td></tr>
+      <tr><td>Предупреждение</td><td class="sw"><div class="swatch" style="background:#7B5839"></div></td><td class="sw"><div class="swatch" style="background:#E9BE99"></div></td><td>Бюджеты 80–99% лимита, предупреждения AI</td></tr>
+    </tbody>
+  </table>
+
+  <p>Ключевое правило: <b>семантические цвета не зависят от темы оформления устройства</b>.
+  Доход всегда оливково-зелёного семейства, расход&nbsp;— терракотового, перевод&nbsp;— серо-синего.
+  Пользователь читает знак операции цветом быстрее, чем символом.</p>
+
+  <div class="note"><b>Динамические цвета (Android 12+).</b> По умолчанию FinTrack использует
+  собственный тон «Olive». На Android 12 и выше доступен режим Material You: палитра
+  генерируется из обоев пользователя (tonal spot), при этом финансовая семантика остаётся
+  фиксированной. Реализация&nbsp;— через <span class="mono">DynamicColors.applyToActivitiesIfAvailable()</span>
+  в Material Components 1.12.</div>
+
+  <!-- ================= 4. ТИПОГРАФИКА ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 4</div>
+    <div class="chap-title">Типографика и иконография</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Единственный шрифт интерфейса&nbsp;— <b>Roboto</b> (начертания 300/400/500/700/900),
+  системный для Android и включённый в AOSP: ноль загрузок и полная поддержка кириллицы.
+  Для цифр клавиатуры суммы и технических меток используется <b>Roboto Mono</b>. Иерархию
+  строит не размер, а вес и цвет: заголовки экранов&nbsp;— 400 weight (спокойные), суммы&nbsp;— 500,
+  подписи&nbsp;— вариантные оттенки.</p>
+
+  <table>
+    <thead><tr><th>Роль</th><th>Спека</th><th>Применение в FinTrack</th></tr></thead>
+    <tbody>
+      <tr><td><b>Display</b></td><td class="mono">36px / 44 · 500 · −0.4</td><td>Общий баланс на карточке-герое</td></tr>
+      <tr><td><b>Headline S</b></td><td class="mono">24px / 32 · 500</td><td>Крупные суммы в шите добавления, итоги дня</td></tr>
+      <tr><td><b>Title L</b></td><td class="mono">20px / 26 · 400</td><td>Заголовки экранов в аппбаре</td></tr>
+      <tr><td><b>Title M</b></td><td class="mono">15px / 22 · 500</td><td>Названия карточек, пункты операций, кнопки</td></tr>
+      <tr><td><b>Body</b></td><td class="mono">14.5px / 23 · 400</td><td>Основной текст, описания целей и бюджетов</td></tr>
+      <tr><td><b>Body S</b></td><td class="mono">12.5px / 18 · 400</td><td>Метастроки: счёт, дата, заметка операции</td></tr>
+      <tr><td><b>Label</b></td><td class="mono">11.5px / 16 · 500 · +0.3</td><td>Eyebrow-подписи («Прогноз на 30 ноября»), бейджи</td></tr>
+      <tr><td><b>Numeric</b></td><td class="mono">tabular-nums · nbsp-разряды</td><td>Все суммы: «180 250 ₽», «+85 000 ₽»</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Правила чисел</h3>
+  <div class="card">
+    <ul class="tight">
+      <li>Знак суммы&nbsp;— часть цвета: плюс оливковый, минус терракотовый; символ «−» типографский (U+2212).</li>
+      <li>Разряды разделяются неразрывным пробелом, копейки&nbsp;— запятой: <span class="mono num">112 400,50 ₽</span>.</li>
+      <li>Рубль всегда в конце со своим знаком ₽, а не «р.»; все суммы&nbsp;— <span class="mono">font-variant-numeric: tabular-nums</span>.</li>
+    </ul>
+  </div>
+
+  <h3>Иконки</h3>
+  <p>Иконки&nbsp;— <b>Material Symbols Rounded</b>, вес regular, замкнутые обводки. Размеры: 22dp в
+  нижней панели, 20dp в карточках и списках, 17dp во вкладках и чипах, 26dp в FAB. В концепции
+  прототипа иконки начерчены штрихом 1.8 в сетке 24px&nbsp;— при миграции достаточно подключить
+  шрифт Material Symbols и сохранить маппинг категорий: продукты&nbsp;— корзина, кафе&nbsp;— чашка,
+  транспорт&nbsp;— автобус, развлечения&nbsp;— play, подписки&nbsp;— tv.</p>
+  <!-- ================= 5. КОМПОНЕНТЫ ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 5</div>
+    <div class="chap-title">Компоненты и формы</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Форма&nbsp;— главный выразительный инструмент Olive. Карточки получают радиус 24dp,
+  кнопки и чипы&nbsp;— полностью круглые, шит&nbsp;— верхний радиус 28dp, поля&nbsp;— 16dp. Тени почти
+  отменены: вместо них тон-на-тон поверхности (surface → surface-container-low → …-highest).
+  Единственный заметный рельеф&nbsp;— FAB и открытый шит.</p>
+
+  <table>
+    <thead><tr><th>Компонент</th><th>Радиус</th><th>Высота (elevation)</th><th>Замечание</th></tr></thead>
+    <tbody>
+      <tr><td>Карточки разделов</td><td class="mono">24dp</td><td>0</td><td>Фон на тон выше страницы, без рамки</td></tr>
+      <tr><td>Карточка-герой баланса</td><td class="mono">28dp</td><td>0</td><td>Primary-container, мягкая дуга-декор</td></tr>
+      <tr><td>Шит добавления</td><td class="mono">28dp сверху</td><td>2</td><td>Скрим 44%, высота 94% экрана</td></tr>
+      <tr><td>Кнопки / чипы</td><td class="mono">pill (∞)</td><td>0–1</td><td>Filled и tonal, без обводок</td></tr>
+      <tr><td>FAB</td><td class="mono">19dp</td><td>3</td><td>56dp, оливковая, поднята над панелью</td></tr>
+      <tr><td>Пункты списков</td><td class="mono">18dp</td><td>0</td><td>Аватар категории 40dp в круге-контейнере</td></tr>
+      <tr><td>Поля ввода</td><td class="mono">16dp</td><td>0</td><td>Surface-container, иконка слева</td></tr>
+      <tr><td>Прогресс-бары</td><td class="mono">pill</td><td>0</td><td>10dp, состояния ok / warn / over</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure demo">
+    <div class="demolbl">Живая галерея компонентов (как в прототипе)</div>
+    <div class="row">
+      <span class="btn filled">Сохранить операцию</span>
+      <span class="btn tonal">Новая цель</span>
+      <span class="btn outlined">Экспорт CSV</span>
+    </div>
+    <div class="row">
+      <span class="chip on">Продукты</span>
+      <span class="chip">Кафе</span>
+      <span class="chip">Транспорт</span>
+      <span class="chip">Подписки</span>
+      <span class="fabico">+</span>
+    </div>
+    <div class="row">
+      <span class="seg"><span class="on">Расход</span><span>Доход</span><span>Перевод</span></span>
+      <span class="sw"></span>
+      <span style="font-size:12.5px;color:var(--on-surface-variant)">Material 3 Switch</span>
+    </div>
+    <div class="row">
+      <span class="prog"><i style="width:72%"></i></span>
+      <span class="mono" style="font-size:11px">72% · ok</span>
+    </div>
+    <div class="row">
+      <span class="prog warn"><i style="width:88%"></i></span>
+      <span class="mono" style="font-size:11px">88% · warn</span>
+    </div>
+    <div class="row">
+      <span class="prog over"><i style="width:100%"></i></span>
+      <span class="mono" style="font-size:11px">103% · over</span>
+    </div>
+    <div class="row badges">
+      <span class="bd hi">Высокий</span>
+      <span class="bd plain">Средний</span>
+      <span class="bd err">Превышен</span>
+      <span class="bd plain">Регулярная</span>
+    </div>
+    <div class="row">
+      <span class="txf"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 15.6l4.9 4.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Поиск по операциям</span>
+    </div>
+    <figcaption><b>Рис. 2.</b> Базовый набор: кнопки, чипы, сегмент, свитч, прогресс трёх состояний, бейджи</figcaption>
+  </div>
+
+  <p>Состояния интерактивных элементов: hover поднимает карточку на тон поверхности
+  светлее; нажатие затемняет на 8%; выбранная вкладка получает пилюлю secondary-container с
+  иконкой в цвете on-secondary-container. Отключённое состояние&nbsp;— прозрачность 38% и запрет
+  фокуса.</p>
+
+  <!-- ================= 6. ЭКРАНЫ ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 6</div>
+    <div class="chap-title">Экраны концепции</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Четыре экрана-героя покрывают ключевые сценарии: взгляд на состояние денег,
+  ввод операции, планирование и ретроспектива по дням. Ниже&nbsp;— обзорное полотно со всеми
+  четырьмя экранами, затем вьюпортные кадры с пояснениями.</p>
+
+  <div class="figgrid">
+    <div class="figure">
+      <img src="mockups/FinTrack_view_home.png" alt="Главный экран">
+      <figcaption><b>Учёт → Обзор.</b> Карточка-герой с балансом, KPI-строка, прогноз и бюджеты, сетка счетов 2×2, последние операции</figcaption>
+    </div>
+    <div class="figure">
+      <img src="mockups/FinTrack_view_add.png" alt="Добавление операции">
+      <figcaption><b>FAB → шит.</b> Сегмент «Расход / Доход / Перевод», клавиатура суммы, чипы категорий, счёт, дата, классификация</figcaption>
+    </div>
+    <div class="figure">
+      <img src="mockups/FinTrack_view_goals.png" alt="Цели">
+      <figcaption><b>Планирование → Цели.</b> Сводка накоплений, карточки целей с приоритетами, темпом и кнопкой создания</figcaption>
+    </div>
+    <div class="figure">
+      <img src="mockups/FinTrack_view_calendar.png" alt="Календарь">
+      <figcaption><b>Учёт → Календарь.</b> Сетка месяца с индикаторами, «сегодня»&nbsp;— обводкой, карточка дня с итогами и операциями</figcaption>
+    </div>
+  </div>
+
+  <h3>Почему экраны устроены именно так</h3>
+  <p><b>Обзор</b> отвечает на четыре вопроса сверху вниз: «сколько у меня есть» (герой),
+  «как двигается месяц» (KPI и прогноз), «не вылезаю ли я из бюджетов» (карточка с порогом)
+  и «что происходило» (счета и лента). Прогноз показывает баланс на конец месяца и темп
+  расходов в день&nbsp;— расчет локальный, как в модуле FinancialForecast.</p>
+  <p><b>Шит добавления</b> держит всё на одном дыхании: тип&nbsp;— сегмент, сумма&nbsp;— крупная
+  типографика с клавиатурой (ввод 3–4 цифр быстрее формы с полем), категория&nbsp;— чипы с
+  иконками, классификация «Необходимые / Желания / Импульсивные / Регулярные» осталась из
+  v3.0 и питает аналитику поведения. Звёздочка сохраняет операцию как шаблон&nbsp;— это
+  FavoritesActivity в новом виде.</p>
+  <p><b>Планирование</b> собирает цели, бюджеты и регулярные платежи в одном хабе: сводка
+  «накоплено / из» с рекомендуемой суммой отчислений, карточки целей с бейджами приоритета
+  и темпом «₽/мес до срока». Бюджеты показывают три состояния: норма (оливка), 80–99%
+  (терракота) и превышение (error)&nbsp;— порог предупреждения 80% наследуется из v3.0.</p>
+  <p><b>Календарь</b> читается за секунды: точки под числами&nbsp;— доходы, расходы, переводы
+  (с легендой), обводка&nbsp;— сегодня, заливка primary-container&nbsp;— выбранный день. Карточка дня
+  считает доходы, расходы и переводы раздельно&nbsp;— переводы не завышают расходы, ровно как
+  требует аналитика кредиток и TRANSFER в v3.0.</p>
+
+  <div class="figure" style="width:75%; margin:0 auto;">
+    <img src="mockups/FinTrack_montage.png" alt="Монтаж: четыре экрана FinTrack Olive">
+    <figcaption><b>Рис. 3.</b> Сводное полотно концепции: четыре экрана-героя в светлой теме</figcaption>
+  </div>
+
+  <!-- ================= 7. ТЁМНАЯ ТЕМА ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 7</div>
+    <div class="chap-title">Тёмная тема и динамические цвета</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Тёмная тема&nbsp;— не инверсия, а парная палитра: поверхности поднимаются
+  ступенями от #13140D к #282920, primary светлеет до #BFCF9B, а контейнеры становятся тёмными
+  «колодцами». Финансовая семантика сохраняется: доходы остаются зелёным семейством, расходы —
+  тёплым, переводы&nbsp;— холодным. Scrims темнее (55%), тени заменяются контуром outline-variant.</p>
+
+  <div class="figgrid dark">
+    <div class="figure">
+      <img src="mockups/FinTrack_view_home_dark.png" alt="Главный экран в тёмной теме">
+      <figcaption><b>Обзор · dark.</b> Карточка-герой на primary-container-тёмном, KPI и прогресс сохраняют семантику цветов</figcaption>
+    </div>
+    <div class="figure">
+      <img src="mockups/FinTrack_view_add_dark.png" alt="Добавление в тёмной теме">
+      <figcaption><b>Шит · dark.</b> Клавиатура на surface-container, скрим 55%, экономия заряда на OLED</figcaption>
+    </div>
+  </div>
+
+  <p>Для AMOLED-экранов предусмотрен вариант «Deep Olive»: фон #0B0C07 при сохранении
+  ступеней контейнеров. Переключатель темы&nbsp;— в «Ещё» (Material 3 Switch) и следует системной
+  настройке по умолчанию: <span class="mono">values-night</span> + <span class="mono">
+  Theme.Material3.DayNight</span> без единой строчки кода в активностях.</p>
+
+  <div class="note"><b>Material You в полную силу.</b> На Android 12+ тон приложения может
+  следовать обоям пользователя (dynamic color). Поскольку семантика финансов закреплена за
+  отдельными атрибутами (<span class="mono">finIncome / finExpense / finTransfer</span>),
+  смена системной палитры не ломает чтение знаков операций&nbsp;— редкое для финанс-приложений
+  сочетание гибкости и стабильности.</div>
+
+  <!-- ================= 8. ВНЕДРЕНИЕ ================= -->
+  <div class="chapter-header">
+    <div class="chap-tag">Глава 8</div>
+    <div class="chap-title">Внедрение в коде FinTrack</div>
+    <div class="chap-divider"></div>
+  </div>
+
+  <p class="lead">Стек проекта уже близок: Java 11, Material Components <b>1.12.0</b>,
+  minSdk 26, targetSdk 35. Миграция&nbsp;— смена темы и каркаса навигации, без изменения схемы
+  БД (SQLite v9) и логики: FinancialAnalyzer, прогнозы, бюджеты, WorkManager и биометрия
+  остаются нетронутыми. JUnit-тесты финансового модуля продолжат проходить&nbsp;— меняется
+  только слой View.</p>
+
+  <h3>Каркас темы</h3>
+  <div class="card">
+    <div class="mono" style="font-size:11.5px; line-height:1.7; white-space:pre; overflow-wrap:normal;">
+&lt;style name="Theme.FinTrack" parent="Theme.Material3.DayNight.NoActionBar"&gt;
+    &lt;item name="colorPrimary"&gt;@color/md_primary&lt;/item&gt;
+    &lt;item name="colorPrimaryContainer"&gt;@color/md_primary_container&lt;/item&gt;
+    &lt;item name="colorSecondaryContainer"&gt;@color/md_secondary_container&lt;/item&gt;
+    &lt;item name="colorTertiary"&gt;@color/md_tertiary&lt;/item&gt;
+    &lt;item name="shapeAppearanceCornerMedium"&gt;@shape/shape_24&lt;/item&gt;
+    &lt;item name="fontFamily"&gt;@font/roboto&lt;/item&gt;
+&lt;/style&gt;</div>
+  </div>
+
+  <p>Цвета задаются парой каталогов <span class="mono">res/values/colors.xml</span> и
+  <span class="mono">res/values-night/colors.xml</span> из таблиц главы 3. Сетку счётов 2×2
+  собирает <span class="mono">RecyclerView</span> c <span class="mono">GridLayoutManager(2)</span>,
+  хабы&nbsp;— фрагменты в <span class="mono">ViewPager2 + TabLayout</span>, нижняя панель —
+  <span class="mono">NavigationBarView</span> с пятью слотами и <span class="mono">
+  FloatingActionButton</span> по центру, шит добавления&nbsp;— <span class="mono">
+  BottomSheetDialogFragment</span> с кастомной клавиатурой суммы.</p>
+
+  <h3>Этапы миграции</h3>
+  <table>
+    <thead><tr><th style="width:8%">#</th><th style="width:38%">Этап</th><th>Состав</th><th style="width:16%">Объём</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Тема и палитра</td><td>colors.xml + values-night, shape-система 24dp, Roboto, статусы</td><td>1–2 дня</td></tr>
+      <tr><td class="mono">2</td><td>Каркас навигации</td><td>MainActivity = хаб-контейнер, 4 фрагмента, NavigationBar + FAB, шит добавления</td><td>3–5 дней</td></tr>
+      <tr><td class="mono">3</td><td>Миграция экранов</td><td>Обзор, Календарь, Операции, Аналитика, Планирование, Ещё&nbsp;— на M3-компоненты</td><td>2–3 недели</td></tr>
+      <tr><td class="mono">4</td><td>Тёмная тема и полировка</td><td>values-night по всем экранам, dynamic color, QA, скрин-тесты</td><td>3–5 дней</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Риски и границы</h3>
+  <div class="card">
+    <ul class="tight">
+      <li><b>Regression по всем активностям:</b> миграция хабов затрагивает каждый экран; закрывается поэтапным переносом (этап 3) и ручным чек-листом по главам 6–7.</li>
+      <li><b>Данные не затрагиваются:</b> SQLite v9, миграции DB.onUpgrade(), бэкапы JSON и CSV-экспорт остаются без изменений.</li>
+      <li><b>Безопасность не трогаем:</b> LockScreenActivity, BiometricPrompt и автоблокировка работают поверх нового каркаса как есть.</li>
+      <li><b>Совместимость:</b> dynamic color доступен с Android 12 (API 31); на minSdk 26–30 приложение использует фиксированный тон Olive.</li>
+    </ul>
+  </div>
+
+  <div class="note"><b>Результат миграции.</b> FinTrack получает современный, спокойный и
+  системный интерфейс, который выглядит «родным» на Android 12+, сохраняет всю функциональную
+  глубину v3.0&nbsp;— от переводов TRANSFER до локального AI-анализа&nbsp;— и не требует ни одного
+  изменения в слоях данных и логики.</div>
+
+</div><!-- /main-content -->
+
+<!-- ================= ЗАКРЫТИЕ ================= -->
+<div class="ending">
+  <div class="inner">
+    <div class="arc"></div>
+    <div class="kicker">FinTrack Olive · дизайн-концепция</div>
+    <div class="big">Учёт → Аналитика →<br>Планирование</div>
+    <div class="sub">
+      Пакет концепции: интерактивный HTML-прототип, мокапы экранов
+      в светлой и тёмной темах и этот гайд. Прототип открывается в браузере:
+      нижняя панель, вкладки, FAB и переключатель темы&nbsp;— работают.
+    </div>
+  </div>
+  <div class="foot">FinTrack Olive · Material You · 2026</div>
+</div>
+
+</body>
+</html>

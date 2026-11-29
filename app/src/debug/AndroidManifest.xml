@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Debug-only explicit export for the launcher shell.
+         MainActivityV4 is already exported in the main manifest; this
+         override is kept so debug builds can always launch it via adb. -->
+    <application>
+        <activity
+            android:name=".v4.MainActivityV4"
+            android:exported="true"
+            tools:replace="android:exported" />
+    </application>
+</manifest>

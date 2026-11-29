@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Olive shape scale: 16 / 24 / 28 dp, pill для кнопок и чипов -->
+    <style name="ShapeAppearance.FinTrack.CornerSmall" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/shape_16</item>
+    </style>
+
+    <style name="ShapeAppearance.FinTrack.CornerMedium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/shape_24</item>
+    </style>
+
+    <style name="ShapeAppearance.FinTrack.CornerLarge" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/shape_28</item>
+    </style>
+
+    <style name="ShapeAppearance.FinTrack.Pill" parent="ShapeAppearance.Material3.Corner.Full">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/button_radius</item>
+    </style>
+</resources>

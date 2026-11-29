@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Trend line with growth arrow, drawn behind the bars. -->
+    <path
+        android:pathData="M30,62 L47,48 L58,56 L74,34"
+        android:strokeColor="#D8E8B8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M66,34 H74 V42"
+        android:strokeColor="#D8E8B8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Three ascending bars, strictly inside the 66dp safe zone (21..87). -->
+    <path
+        android:fillColor="#F4F7EC"
+        android:pathData="M33,64 H37 A3,3 0 0 1 40,67 V77 A3,3 0 0 1 37,80 H33 A3,3 0 0 1 30,77 V67 A3,3 0 0 1 33,64 Z" />
+    <path
+        android:fillColor="#F4F7EC"
+        android:pathData="M48,52 H52 A3,3 0 0 1 55,55 V77 A3,3 0 0 1 52,80 H48 A3,3 0 0 1 45,77 V55 A3,3 0 0 1 48,52 Z" />
+    <path
+        android:fillColor="#F4F7EC"
+        android:pathData="M63,40 H67 A3,3 0 0 1 70,43 V77 A3,3 0 0 1 67,80 H63 A3,3 0 0 1 60,77 V43 A3,3 0 0 1 63,40 Z" />
+</vector>

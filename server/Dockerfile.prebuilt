@@ -1,0 +1,16 @@
+# Offline/prebuilt deployment alternative.
+# Use only when the Go builder image cannot be pulled.
+# Build the Linux binary first:
+#   CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o prebuilt/fintrack-server-linux ./cmd/fintrack-server
+# Then:
+#   docker compose -f docker-compose.yml -f docker-compose.offline.yml up -d --build
+
+FROM scratch
+
+COPY --chmod=755 prebuilt/fintrack-server-linux /fintrack-server
+
+USER 65532:65532
+
+EXPOSE 8080
+
+ENTRYPOINT ["/fintrack-server"]

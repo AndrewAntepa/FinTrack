@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/recentBadge"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/bg_recent_badge"
+        android:gravity="center"
+        android:text="П"
+        android:textAppearance="@style/TextAppearance.FinTrack.TitleM"
+        android:textColor="?attr/colorOnSurface" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/recentCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Продукты"
+            android:textAppearance="@style/TextAppearance.FinTrack.TitleM"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/recentMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="01.01.2026 · Основной счёт"
+            android:textAppearance="@style/TextAppearance.FinTrack.BodyS"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/recentAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:autoSizeMaxTextSize="15sp"
+        android:autoSizeMinTextSize="10sp"
+        android:autoSizeStepGranularity="0.5sp"
+        android:autoSizeTextType="uniform"
+        android:fontFeatureSettings="tnum"
+        android:maxLines="1"
+        android:text="− 0,00 ₽"
+        android:textAppearance="@style/TextAppearance.FinTrack.Numeric"
+        android:textColor="@color/fin_expense" />
+</LinearLayout>

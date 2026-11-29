@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing Grid (8dp) -->
+    <dimen name="spacing_2dp">2dp</dimen>
+    <dimen name="spacing_4dp">4dp</dimen>
+    <dimen name="spacing_6dp">6dp</dimen>
+    <dimen name="spacing_8dp">8dp</dimen>
+    <dimen name="spacing_12dp">12dp</dimen>
+    <dimen name="spacing_16dp">16dp</dimen>
+    <dimen name="spacing_20dp">20dp</dimen>
+    <dimen name="spacing_24dp">24dp</dimen>
+    <dimen name="spacing_32dp">32dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="radius_small">12dp</dimen>
+    <dimen name="radius_medium">16dp</dimen>
+    <dimen name="radius_card">24dp</dimen>
+    <dimen name="radius_large">24dp</dimen>
+    <dimen name="radius_button">16dp</dimen>
+
+    <!-- FinTrack Olive shape tokens -->
+    <dimen name="shape_16">16dp</dimen>
+    <dimen name="shape_24">24dp</dimen>
+    <dimen name="shape_28">28dp</dimen>
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="sheet_radius">28dp</dimen>
+    <dimen name="button_radius">100dp</dimen>
+    <dimen name="field_radius">16dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+
+    <!-- Typography Text Sizes -->
+    <dimen name="text_hero_balance">34sp</dimen>
+    <dimen name="text_title_large">24sp</dimen>
+    <dimen name="text_title_medium">20sp</dimen>
+    <dimen name="text_title_small">16sp</dimen>
+    <dimen name="text_body_large">15sp</dimen>
+    <dimen name="text_body_medium">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+</resources>

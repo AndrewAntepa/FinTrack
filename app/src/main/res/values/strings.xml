@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_syncing">Синхронизация…</string>
+    <string name="sync_success">Синхронизация завершена</string>
+    <string name="sync_error">Ошибка синхронизации</string>
+    <string name="sync_offline">Нет соединения</string>
+    <string name="sync_not_paired">Устройство не подключено</string>
+</resources>

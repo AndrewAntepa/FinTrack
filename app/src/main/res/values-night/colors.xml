@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         FinTrack Olive 4.0 — тёмная палитра (Material 3)
+         Источник: design/FinTrack_prototype.html, DESIGN_MIGRATION_PLAN.md
+         ============================================================ -->
+    <color name="md_primary">#BFCF9B</color>
+    <color name="md_on_primary">#2A3400</color>
+    <color name="md_primary_container">#404D1C</color>
+    <color name="md_on_primary_container">#DCE9B7</color>
+
+    <color name="md_secondary">#C7CBB4</color>
+    <color name="md_on_secondary">#2F3327</color>
+    <color name="md_secondary_container">#454A37</color>
+    <color name="md_on_secondary_container">#E3E8D3</color>
+
+    <color name="md_tertiary">#E9BE99</color>
+    <color name="md_on_tertiary">#47290E</color>
+    <color name="md_tertiary_container">#5D422C</color>
+    <color name="md_on_tertiary_container">#FFDCC1</color>
+
+    <color name="md_error">#FFB4AA</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#933026</color>
+    <color name="md_on_error_container">#FFDAD4</color>
+
+    <color name="md_background">#13140D</color>
+    <color name="md_on_background">#E5E3D9</color>
+    <color name="md_surface">#13140D</color>
+    <color name="md_on_surface">#E5E3D9</color>
+    <color name="md_surface_dim">#13140D</color>
+    <color name="md_surface_container_lowest">#0E0F09</color>
+    <color name="md_surface_container_low">#1B1C13</color>
+    <color name="md_surface_container">#1F2016</color>
+    <color name="md_surface_container_high">#24251B</color>
+    <color name="md_surface_container_highest">#282920</color>
+    <color name="md_surface_variant">#46483D</color>
+    <color name="md_on_surface_variant">#C7C8BA</color>
+    <color name="md_outline">#909183</color>
+    <color name="md_outline_variant">#46483D</color>
+    <color name="md_inverse_surface">#E2E3D5</color>
+    <color name="md_inverse_on_surface">#2F3025</color>
+
+    <!-- Финансовая семантика: не зависит от dynamic color -->
+    <color name="fin_income">#BFCF9B</color>
+    <color name="fin_expense">#FFB4AA</color>
+    <color name="fin_transfer">#C7CBB4</color>
+    <color name="fin_warning">#E9BE99</color>
+
+    <!-- ============================================================
+         Совместимость с v3: старые имена
+         ============================================================ -->
+    <color name="md_theme_dark_primary">#BFCF9B</color>
+    <color name="md_theme_dark_onPrimary">#2A3400</color>
+    <color name="md_theme_dark_primaryContainer">#404D1C</color>
+    <color name="md_theme_dark_onPrimaryContainer">#DCE9B7</color>
+
+    <color name="md_theme_dark_secondary">#C7CBB4</color>
+    <color name="md_theme_dark_onSecondary">#2F3327</color>
+    <color name="md_theme_dark_secondaryContainer">#454A37</color>
+    <color name="md_theme_dark_onSecondaryContainer">#E3E8D3</color>
+
+    <color name="md_theme_dark_background">#13140D</color>
+    <color name="md_theme_dark_onBackground">#E5E3D9</color>
+    <color name="md_theme_dark_surface">#13140D</color>
+    <color name="md_theme_dark_onSurface">#E5E3D9</color>
+    <color name="md_theme_dark_surfaceVariant">#46483D</color>
+    <color name="md_theme_dark_onSurfaceVariant">#C7C8BA</color>
+    <color name="md_theme_dark_outline">#909183</color>
+
+    <color name="income_green">#BFCF9B</color>
+    <color name="income_container">#404D1C</color>
+    <color name="income_on_container">#DCE9B7</color>
+
+    <color name="expense_red">#FFB4AA</color>
+    <color name="expense_container">#933026</color>
+    <color name="expense_on_container">#FFDAD4</color>
+
+    <color name="warning_yellow">#E9BE99</color>
+    <color name="warning_container">#5D422C</color>
+    <color name="warning_on_container">#FFDCC1</color>
+
+    <color name="card_background">#1B1C13</color>
+    <color name="bg">#13140D</color>
+    <color name="primary">#BFCF9B</color>
+    <color name="green">#BFCF9B</color>
+    <color name="red">#FFB4AA</color>
+    <color name="text">#E5E3D9</color>
+    <color name="muted">#C7C8BA</color>
+    <color name="line">#46483D</color>
+
+    <!-- ============================================================
+         Selectable color schemes (dark).
+         ============================================================ -->
+    <color name="olive_primary">@color/md_primary</color>
+    <color name="olive_on_primary">@color/md_on_primary</color>
+    <color name="olive_primary_container">@color/md_primary_container</color>
+    <color name="olive_on_primary_container">@color/md_on_primary_container</color>
+    <color name="olive_secondary">@color/md_secondary</color>
+    <color name="olive_on_secondary">@color/md_on_secondary</color>
+    <color name="olive_secondary_container">@color/md_secondary_container</color>
+    <color name="olive_on_secondary_container">@color/md_on_secondary_container</color>
+    <color name="olive_tertiary">@color/md_tertiary</color>
+    <color name="olive_on_tertiary">@color/md_on_tertiary</color>
+    <color name="olive_tertiary_container">@color/md_tertiary_container</color>
+    <color name="olive_on_tertiary_container">@color/md_on_tertiary_container</color>
+    <color name="olive_background">@color/md_background</color>
+    <color name="olive_on_background">@color/md_on_background</color>
+    <color name="olive_surface">@color/md_surface</color>
+    <color name="olive_on_surface">@color/md_on_surface</color>
+    <color name="olive_surface_variant">@color/md_surface_variant</color>
+    <color name="olive_on_surface_variant">@color/md_on_surface_variant</color>
+    <color name="olive_outline">@color/md_outline</color>
+    <color name="olive_surface_dim">@color/md_surface_dim</color>
+    <color name="olive_surface_container_lowest">@color/md_surface_container_lowest</color>
+    <color name="olive_surface_container_low">@color/md_surface_container_low</color>
+    <color name="olive_surface_container">@color/md_surface_container</color>
+    <color name="olive_surface_container_high">@color/md_surface_container_high</color>
+    <color name="olive_surface_container_highest">@color/md_surface_container_highest</color>
+    <color name="olive_outline_variant">@color/md_outline_variant</color>
+    <color name="olive_inverse_surface">@color/md_inverse_surface</color>
+    <color name="olive_inverse_on_surface">@color/md_inverse_on_surface</color>
+
+    <color name="blue_primary">#B9C3FF</color>
+    <color name="blue_on_primary">#08218A</color>
+    <color name="blue_primary_container">#213CAF</color>
+    <color name="blue_on_primary_container">#DDE1FF</color>
+    <color name="blue_secondary">#C3C5DD</color>
+    <color name="blue_on_secondary">#2C2F42</color>
+    <color name="blue_secondary_container">#424659</color>
+    <color name="blue_on_secondary_container">#DFE1F9</color>
+    <color name="blue_tertiary">#E5BADB</color>
+    <color name="blue_on_tertiary">#44263F</color>
+    <color name="blue_tertiary_container">#5D3C56</color>
+    <color name="blue_on_tertiary_container">#FFD8F3</color>
+    <color name="blue_background">#121318</color>
+    <color name="blue_on_background">#E3E1E9</color>
+    <color name="blue_surface">#121318</color>
+    <color name="blue_on_surface">#E3E1E9</color>
+    <color name="blue_surface_variant">#45464F</color>
+    <color name="blue_on_surface_variant">#C6C5D0</color>
+    <color name="blue_outline">#90909A</color>
+    <color name="blue_surface_dim">#121318</color>
+    <color name="blue_surface_container_lowest">#0D0E13</color>
+    <color name="blue_surface_container_low">#1A1B21</color>
+    <color name="blue_surface_container">#1E1F25</color>
+    <color name="blue_surface_container_high">#282A30</color>
+    <color name="blue_surface_container_highest">#33343B</color>
+    <color name="blue_outline_variant">#45464F</color>
+    <color name="blue_inverse_surface">#E3E1E9</color>
+    <color name="blue_inverse_on_surface">#2F3038</color>
+
+    <color name="purple_primary">#CFBCFF</color>
+    <color name="purple_on_primary">#381E72</color>
+    <color name="purple_primary_container">#4F378A</color>
+    <color name="purple_on_primary_container">#E9DDFF</color>
+    <color name="purple_secondary">#CBC2DB</color>
+    <color name="purple_on_secondary">#332D41</color>
+    <color name="purple_secondary_container">#4A4458</color>
+    <color name="purple_on_secondary_container">#E8DEF8</color>
+    <color name="purple_tertiary">#EFB8C8</color>
+    <color name="purple_on_tertiary">#492532</color>
+    <color name="purple_tertiary_container">#633B48</color>
+    <color name="purple_on_tertiary_container">#FFD8E4</color>
+    <color name="purple_background">#141218</color>
+    <color name="purple_on_background">#E6E0E9</color>
+    <color name="purple_surface">#141218</color>
+    <color name="purple_on_surface">#E6E0E9</color>
+    <color name="purple_surface_variant">#49454E</color>
+    <color name="purple_on_surface_variant">#CAC4D0</color>
+    <color name="purple_outline">#948F99</color>
+    <color name="purple_surface_dim">#141218</color>
+    <color name="purple_surface_container_lowest">#0F0D13</color>
+    <color name="purple_surface_container_low">#1D1B20</color>
+    <color name="purple_surface_container">#211F26</color>
+    <color name="purple_surface_container_high">#2B2930</color>
+    <color name="purple_surface_container_highest">#36343B</color>
+    <color name="purple_outline_variant">#49454E</color>
+    <color name="purple_inverse_surface">#E6E0E9</color>
+    <color name="purple_inverse_on_surface">#322F35</color>
+</resources>

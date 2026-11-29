@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Roboto — системный шрифт Android. Веса задаются fontFamily.
+         Стили пока не применяются к старым экранам; используются в новых
+         фрагментах/шитах на следующих этапах. -->
+    <style name="TextAppearance.FinTrack.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:lineHeight">44sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.HeadlineS" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:lineHeight">32sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.TitleL" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:lineHeight">26sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.TitleM" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineHeight">22sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:lineHeight">23sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.BodyS" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.FinTrack.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:lineHeight">16sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!-- Суммы: табличные цифры и выровненные разряды -->
+    <style name="TextAppearance.FinTrack.Numeric" parent="TextAppearance.FinTrack.TitleM">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

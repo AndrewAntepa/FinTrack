@@ -1,0 +1,44 @@
+# Local agent notes and private working files
+AGENTS.md
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.p12
+config.json
+**/.fintrack/
+
+# Build artifacts
+**/build/
+.gradle/
+**/.gradle/
+.idea/
+**/.idea/
+.opencode/
+out/
+*.apk
+*.aab
+*.msi
+*.exe
+server/prebuilt/
+
+# Local data, dumps and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+!server/internal/db/migrations/*.sql
+*.sql.gz
+*.dump
+backups/
+**/fintrack-backups/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+*.hprof

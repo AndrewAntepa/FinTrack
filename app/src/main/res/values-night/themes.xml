@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark overrides only for status/navigation bar flags; palette colors
+         are selected automatically from values-night/colors.xml. -->
+    <style name="Theme.FinTrack.Olive" parent="Theme.FinTrack.Olive.Colors">
+        <item name="android:statusBarColor">@color/olive_background</item>
+        <item name="android:navigationBarColor">@color/olive_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.FinTrack.Blue" parent="Theme.FinTrack.Blue.Colors">
+        <item name="android:statusBarColor">@color/blue_background</item>
+        <item name="android:navigationBarColor">@color/blue_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.FinTrack.Purple" parent="Theme.FinTrack.Purple.Colors">
+        <item name="android:statusBarColor">@color/purple_background</item>
+        <item name="android:navigationBarColor">@color/purple_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="Theme.FinTrack.System" parent="Theme.FinTrack.Olive" />
+
+    <style name="Theme.FinTrack" parent="Theme.FinTrack.Olive" />
+    <style name="AppTheme" parent="Theme.FinTrack" />
+</resources>

@@ -1,0 +1,12 @@
+# FinTrack PostgreSQL backup — crontab example.
+#
+# Install:
+#   1) mkdir -p /home/user/fintrack-backups
+#   2) crontab -e
+#   3) paste the line below (adjust the user/home path if needed).
+#
+# The log redirect needs the directory to exist before cron runs the script,
+# so create it first (the script also creates it, but cron opens the log first).
+#
+# Daily at 03:00 server local time. Retention is handled by backup.sh (30 days).
+0 3 * * * /home/user/fintrack/server/scripts/backup.sh >> /home/user/fintrack-backups/cron.log 2>&1

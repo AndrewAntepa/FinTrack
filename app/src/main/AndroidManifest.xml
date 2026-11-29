@@ -1,0 +1,72 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="FinTrack"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/AppTheme">
+        <activity android:name=".AccountsListActivity" />
+        <activity android:name=".DebtsActivity" />
+        <activity android:name=".AddEditDebtActivity" />
+        <activity android:name=".AppFeaturesActivity" />
+        <activity
+            android:name=".v4.MainActivityV4"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".v4.ThemeSettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".v4.AccountsActivityV4"
+            android:exported="false" />
+        <activity
+            android:name=".v4.SecurityActivityV4"
+            android:exported="false" />
+        <activity
+            android:name=".v4.SyncStatusActivityV4"
+            android:exported="false" />
+        <activity
+            android:name=".v4.CategoriesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".v4.BackupActivityV4"
+            android:exported="false" />
+        <activity android:name=".SavingsOpportunitiesActivity" />
+        <activity android:name=".FinancialIntelligenceActivity" />
+        <activity android:name=".FavoritesActivity" />
+        <activity android:name=".LockScreenActivity" />
+        <activity android:name=".SecurityActivity" />
+        <activity android:name=".AddEditGoalActivity" />
+        <activity android:name=".GoalActivity" />
+        <activity android:name=".MoneyFlowActivity" />
+        <activity android:name=".BackupActivity" />
+        <activity android:name=".BalanceHistoryActivity" />
+        <activity android:name=".SearchTransactionsActivity" />
+        <activity android:name=".CustomizeDashboardActivity" />
+        <activity android:name=".CalendarActivity" />
+        <activity android:name=".AddEditBudgetActivity" />
+        <activity android:name=".BudgetsActivity" />
+        <activity android:name=".AddEditRecurringActivity" />
+        <activity android:name=".RecurringActivity" />
+        <activity android:name=".AddEditAccountActivity" />
+        <activity android:name=".AnalysisActivity" />
+        <activity android:name=".AddTransactionActivity" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".auth.PairingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ServerSettingsActivity"
+            android:exported="false" />
+    </application>
+</manifest>

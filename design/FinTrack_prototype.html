@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinTrack 4.0 «Olive» — интерактивный прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FinTrack 4.0 «Olive» — Material You (песочно-оливковая палитра)
+   Дизайн-токены: M3 light + dark
+   ============================================================ */
+:root{
+  --w: 412px; --h: 915px;
+  /* --- M3 роли, светлая тема --- */
+  --primary: #566935;
+  --on-primary: #FFFFFF;
+  --primary-container: #DCE9B7;
+  --on-primary-container: #1E2703;
+  --secondary: #5E6351;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #E3E8D3;
+  --on-secondary-container: #1A1C10;
+  --tertiary: #7B5839;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFDCC1;
+  --on-tertiary-container: #2B1606;
+  --error: #AE4A3E;
+  --on-error: #FFFFFF;
+  --error-container: #FFDAD4;
+  --on-error-container: #410E02;
+  --background: #F9F8EF;
+  --on-background: #1C1D14;
+  --surface: #F9F8EF;
+  --surface-dim: #DCDCCF;
+  --surface-container-low: #F3F2E6;
+  --surface-container: #EDEDE0;
+  --surface-container-high: #E7E7DA;
+  --surface-container-highest: #E2E2D5;
+  --on-surface: #1C1D14;
+  --on-surface-variant: #46483A;
+  --surface-variant: #E6E7D7;
+  --outline: #777A6A;
+  --outline-variant: #C6C9B3;
+  --inverse-surface: #313227;
+  --inverse-on-surface: #F3F2E6;
+  /* --- семантика финансов --- */
+  --fin-income: #566935;
+  --fin-expense: #AE4A3E;
+  --fin-transfer: #58677E;
+  /* --- тень/высота --- */
+  --sh1: 0 1px 2px rgba(28,29,20,.10), 0 2px 8px rgba(28,29,20,.06);
+  --sh2: 0 2px 6px rgba(28,29,20,.10), 0 8px 24px rgba(28,29,20,.10);
+  --sh-fab: 0 4px 12px rgba(86,105,53,.35);
+  --scrim: rgba(28,29,20,.44);
+}
+html[data-theme="dark"]{
+  --primary: #BFCF9B;
+  --on-primary: #2A3307;
+  --primary-container: #404D1C;
+  --on-primary-container: #DCE9B7;
+  --secondary: #C7CBB4;
+  --on-secondary: #1A1C10;
+  --secondary-container: #454A37;
+  --on-secondary-container: #E3E8D3;
+  --tertiary: #E9BE99;
+  --on-tertiary: #442B19;
+  --tertiary-container: #5D422C;
+  --on-tertiary-container: #FFDCC1;
+  --error: #FFB4AA;
+  --on-error: #5C1A11;
+  --error-container: #933026;
+  --on-error-container: #FFDAD4;
+  --background: #13140D;
+  --on-background: #E2E3D5;
+  --surface: #13140D;
+  --surface-dim: #13140D;
+  --surface-container-low: #1B1C13;
+  --surface-container: #1F2016;
+  --surface-container-high: #24251B;
+  --surface-container-highest: #282920;
+  --on-surface: #E2E3D5;
+  --on-surface-variant: #C6C9B3;
+  --surface-variant: #46483A;
+  --outline: #909481;
+  --outline-variant: #46483A;
+  --inverse-surface: #E2E3D5;
+  --inverse-on-surface: #2F3025;
+  --fin-income: #BFCF9B;
+  --fin-expense: #FFB4AA;
+  --fin-transfer: #B5C6DE;
+  --sh1: 0 1px 2px rgba(0,0,0,.40), 0 2px 8px rgba(0,0,0,.25);
+  --sh2: 0 2px 6px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.35);
+  --sh-fab: 0 4px 12px rgba(0,0,0,.45);
+  --scrim: rgba(0,0,0,.55);
+}
+
+*{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family: 'Roboto','Noto Sans','DejaVu Sans',sans-serif;
+  background: #E6E7D9;
+  color: var(--on-background);
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Штриховые иконки: stroke наследуется в содержимое <use> */
+svg{ fill:none; stroke: currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.num{ font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+
+/* ---------- Телефонная рамка (десктоп) ---------- */
+.device{
+  width: calc(var(--w) + 24px);
+  border-radius: 52px;
+  background: linear-gradient(150deg,#31331F,#1B1C11 40%,#3A3C26);
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(28,29,20,.35), 0 4px 14px rgba(28,29,20,.25);
+  position: relative;
+}
+.device::after{ /* боковая кнопка */
+  content:''; position:absolute; right:-3px; top:190px; width:3px; height:64px;
+  background:#2A2C1B; border-radius:3px;
+}
+.screen{
+  width: var(--w); height: var(--h);
+  background: var(--background);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  display: flex; flex-direction: column;
+  color: var(--on-background);
+  transition: background .25s ease;
+}
+@media (max-width: 500px){
+  body{ background: var(--background); }
+  .device{ width:100%; padding:0; border-radius:0; background:none; box-shadow:none; }
+  .device::after{ display:none; }
+  .screen{ width:100%; height:100vh; height:100dvh; border-radius:0; }
+}
+
+/* ---------- Статусбар ---------- */
+.statusbar{
+  height: 38px; flex: 0 0 38px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0 26px 0 24px; font-size: 14px; font-weight: 500;
+  color: var(--on-background); position:relative; z-index:6;
+}
+.statusbar .sright{ display:flex; align-items:center; gap:6px; }
+.statusbar svg{ display:block; width:19px; height:19px; }
+
+/* ---------- Каркас приложения ---------- */
+.app{ flex:1; display:flex; flex-direction:column; min-height:0; position:relative; }
+
+.screens{ flex:1; position:relative; min-height:0; }
+.screen-page{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  opacity:0; transform: translateY(10px) scale(.995);
+  pointer-events:none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.screen-page.active{ opacity:1; transform:none; pointer-events:auto; }
+
+.pagebody{ flex:1; overflow-y:auto; padding: 0 16px 26px; scrollbar-width:none; }
+.pagebody::-webkit-scrollbar{ display:none; }
+
+/* ---------- Верхняя панель ---------- */
+.appbar{
+  display:flex; align-items:center; gap:12px;
+  padding: 8px 16px 10px;
+}
+.appbar .avatar{
+  width:40px; height:40px; border-radius:50%;
+  background: var(--primary-container); color: var(--on-primary-container);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:15px; letter-spacing:.5px; flex:0 0 40px;
+  border: 1.5px solid rgba(86,105,53,.25);
+}
+.appbar .title{ font-size:20px; font-weight:400; line-height:1.15; }
+.appbar .subtitle{ font-size:12px; color:var(--on-surface-variant); margin-top:1px; }
+.appbar .grow{ flex:1; }
+.monthchip{
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  border-radius:999px; padding:7px 12px 7px 10px;
+  font-size:12.5px; font-weight:500; white-space:nowrap;
+}
+.monthchip svg{ color: var(--on-surface-variant); }
+
+/* ---------- Хаб-вкладки (M3 primary tabs) ---------- */
+.hubtabs{
+  display:flex; gap: 0; margin: 2px 16px 10px;
+  background: var(--surface-container);
+  border-radius: 999px; padding: 4px;
+}
+.hubtab{
+  flex:1; border:0; background:transparent; cursor:pointer;
+  padding: 8px 4px 7px; border-radius: 999px;
+  font-family:inherit; font-size:13px; font-weight:500;
+  color: var(--on-surface-variant);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  transition: background .2s, color .2s;
+}
+.hubtab svg{ width:17px; height:17px; }
+.hubtab.on{ background: var(--secondary-container); color: var(--on-secondary-container); }
+
+/* ---------- Нижняя навигация + FAB ---------- */
+.bottomnav{
+  position:relative; z-index:5; flex: 0 0 auto;
+  background: var(--surface-container);
+  border-top: 1px solid rgba(28,29,20,.05);
+  padding: 10px 8px calc(10px + 14px);
+  display:grid; grid-template-columns: repeat(5, 1fr);
+  align-items:center;
+}
+html[data-theme="dark"] .bottomnav{ border-top-color: rgba(255,255,255,.05); }
+.navitem{
+  border:0; background:transparent; cursor:pointer; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  color: var(--on-surface-variant); padding:4px 2px; border-radius:14px;
+}
+.navitem .pill{
+  width:56px; height:30px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  transition: background .2s;
+}
+.navitem svg{ width:22px; height:22px; }
+.navitem span{ font-size:11.5px; font-weight:500; letter-spacing:.3px; }
+.navitem.on{ color: var(--on-surface); }
+.navitem.on .pill{ background: var(--secondary-container); }
+.navitem.on svg{ color: var(--on-secondary-container); }
+.fabdock{ display:flex; justify-content:center; align-items:center; }
+.fab{
+  width:58px; height:58px; border-radius:19px; border:0; cursor:pointer;
+  background: var(--primary); color: var(--on-primary);
+  box-shadow: var(--sh-fab);
+  display:flex; align-items:center; justify-content:center;
+  margin-top:-26px;
+  transition: transform .18s ease, background .25s;
+}
+.fab:active{ transform: scale(.94); }
+.fab svg{ width:26px; height:26px; }
+
+/* ---------- Общие компоненты ---------- */
+.sectionhead{
+  display:flex; align-items:baseline; gap:8px;
+  margin: 20px 2px 10px;
+}
+.sectionhead h2{ font-size:15px; font-weight:500; margin:0; letter-spacing:.2px; }
+.sectionhead .link{ margin-left:auto; font-size:12.5px; font-weight:500; color:var(--primary); text-decoration:none; display:flex; align-items:center; gap:2px; }
+.sectionhead .link svg{ width:15px; height:15px; }
+
+.card{
+  background: var(--surface-container-low);
+  border-radius: 24px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.card.tap{ cursor:pointer; transition: background .2s; }
+.card.tap:hover{ background: var(--surface-container); }
+
+.eyebrow{ font-size:11.5px; font-weight:500; letter-spacing:1.1px; color:var(--on-surface-variant); text-transform:uppercase; margin-bottom:5px; }
+
+/* Главная: карточка баланса */
+.herobalance{
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: 28px;
+  padding: 20px 22px 18px;
+  margin: 4px 0 12px;
+  position:relative; overflow:hidden;
+}
+.herobalance::before{ /* мягкая дуга M3 */
+  content:''; position:absolute; right:-70px; top:-90px; width:230px; height:230px;
+  border-radius:50%;
+  background: rgba(255,255,255,.16);
+}
+html[data-theme="dark"] .herobalance::before{ background: rgba(255,255,255,.05); }
+.herobalance .label{ font-size:12.5px; font-weight:500; opacity:.85; letter-spacing:.4px; }
+.herobalance .amount{ font-size:36px; font-weight:500; line-height:1.12; margin:6px 0 10px; letter-spacing:-.4px; }
+.herobalance .sub{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; }
+.herobalance .delta{ display:inline-flex; align-items:center; gap:4px; font-weight:500;
+  background: rgba(255,255,255,.35); padding:3px 9px 3px 7px; border-radius:999px; }
+html[data-theme="dark"] .herobalance .delta{ background: rgba(0,0,0,.22); }
+.herobalance .delta svg{ width:13px; height:13px; }
+
+/* KPI строки */
+.kpirow{ display:flex; gap:10px; margin-bottom:12px; }
+.kpirow .kpi{
+  flex:1; background: var(--surface-container-low); border-radius:22px;
+  padding: 12px 14px 11px; min-width:0;
+}
+.kpi .l{ font-size:11px; color:var(--on-surface-variant); font-weight:500; display:flex; gap:5px; align-items:center; }
+.kpi .l svg{ width:14px; height:14px; }
+.kpi .v{ font-size:17px; font-weight:500; margin-top:4px; letter-spacing:-.2px; }
+
+/* Прогресс */
+.progress{
+  height:10px; border-radius:999px; background: var(--surface-container-highest);
+  overflow:hidden; margin: 8px 0 6px; position:relative;
+}
+html[data-theme="dark"] .progress{ background: var(--surface-container-high); }
+.progress .fill{ height:100%; border-radius:999px; background: var(--primary); transition: width .3s ease; }
+.progress.warn .fill{ background: var(--tertiary); }
+.progress.over .fill{ background: var(--error); }
+.progressmeta{ display:flex; justify-content:space-between; font-size:12px; color: var(--on-surface-variant); }
+.progressmeta b{ color: var(--on-surface); font-weight:500; }
+
+/* Сетка счетов */
+.accgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:2px; }
+.acccard{
+  background: var(--surface-container-low);
+  border-radius:24px; padding:14px 15px 13px; cursor:pointer;
+  transition: background .2s; position:relative;
+}
+.acccard:hover{ background: var(--surface-container); }
+.acccard .ico{
+  width:38px; height:38px; border-radius:13px;
+  display:flex; align-items:center; justify-content:center; margin-bottom:10px;
+}
+.acccard .ico svg{ width:20px; height:20px; }
+.acccard.t1 .ico{ background: var(--primary-container); color: var(--on-primary-container); }
+.acccard.t2 .ico{ background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.acccard.t3 .ico{ background: var(--secondary-container); color: var(--on-secondary-container); }
+.acccard.t4 .ico{ background: var(--error-container); color: var(--on-error-container); }
+.acccard .nm{ font-size:12.5px; font-weight:500; color:var(--on-surface-variant); }
+.acccard .bal{ font-size:16.5px; font-weight:500; margin-top:3px; letter-spacing:-.2px; }
+.acccard .typ{ font-size:10.5px; color:var(--on-surface-variant); margin-top:2px; }
+
+/* Список операций */
+.txlist{ background: var(--surface-container-low); border-radius:24px; padding: 6px 6px; }
+.txitem{
+  display:flex; align-items:center; gap:12px;
+  padding: 10px 12px; border-radius:18px; cursor:pointer;
+}
+.txitem:hover{ background: var(--surface-container); }
+.txitem .ico{
+  width:40px; height:40px; border-radius:50%; flex:0 0 40px;
+  display:flex; align-items:center; justify-content:center;
+}
+.txitem .ico svg{ width:19px; height:19px; }
+.txitem.in .ico{ background: var(--primary-container); color: var(--on-primary-container); }
+.txitem.out .ico{ background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.txitem.tr .ico{ background: var(--secondary-container); color: var(--on-secondary-container); }
+.txitem .mid{ flex:1; min-width:0; }
+.txitem .t1{ font-size:14px; font-weight:500; }
+.txitem .t2{ font-size:11.5px; color:var(--on-surface-variant); margin-top:1px; }
+.txitem .amt{ font-size:14.5px; font-weight:500; letter-spacing:-.1px; }
+.txitem .amt.in{ color: var(--fin-income); }
+.txitem .amt.out{ color: var(--fin-expense); }
+.txitem .amt.tr{ color: var(--fin-transfer); }
+.daygroup{ font-size:11.5px; font-weight:500; color:var(--on-surface-variant); padding:10px 14px 4px; letter-spacing:.6px; }
+.daygroup b{ float:right; font-weight:500; }
+
+/* ---------- Календарь ---------- */
+.calhead{ display:flex; align-items:center; gap:8px; padding: 6px 6px 12px; }
+.calhead .m{ font-size:17px; font-weight:500; flex:1; text-align:center; }
+.iconbtn{
+  width:38px; height:38px; border-radius:50%; border:0; cursor:pointer;
+  background: var(--surface-container-high); color: var(--on-surface-variant);
+  display:flex; align-items:center; justify-content:center;
+}
+.iconbtn svg{ width:18px; height:18px; }
+.calgrid{
+  display:grid; grid-template-columns:repeat(7,1fr);
+  background: var(--surface-container-low); border-radius:24px; padding:10px 8px 12px;
+}
+.callegend{
+  display:flex; gap:16px; align-items:center;
+  font-size:11px; color:var(--on-surface-variant);
+  padding: 10px 10px 2px;
+}
+.callegend span{ display:flex; align-items:center; gap:6px; }
+.callegend i{ width:7px; height:7px; border-radius:4px; display:inline-block; }
+.callegend i.in{ background: var(--fin-income); }
+.callegend i.out{ background: var(--fin-expense); }
+.callegend i.tr{ background: var(--fin-transfer); }
+.wd{ text-align:center; font-size:11px; font-weight:500; color:var(--on-surface-variant); padding:4px 0 8px; }
+.day{
+  position:relative; height:47px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; border-radius:16px; cursor:pointer;
+  font-size:13.5px; font-weight:500; color:var(--on-surface); border:0; background:transparent;
+  font-family:inherit;
+}
+.day.out{ color: var(--outline-variant); }
+.day.today{ color: var(--primary); font-weight:700; box-shadow: inset 0 0 0 1.5px var(--outline-variant); }
+.day.sel{ background: var(--primary-container); color: var(--on-primary-container); font-weight:700; }
+.day .dots{ display:flex; gap:3px; margin-top:3px; height:4px; }
+.day .dots i{ width:4px; height:4px; border-radius:2px; }
+.day .dots i.in{ background: var(--fin-income); }
+.day .dots i.out{ background: var(--fin-expense); }
+.day .dots i.tr{ background: var(--fin-transfer); }
+
+/* ---------- Аналитика ---------- */
+.periodchips{ display:flex; gap:8px; overflow-x:auto; padding: 2px 2px 12px; scrollbar-width:none; }
+.periodchips::-webkit-scrollbar{ display:none; }
+.pchip{
+  border:1px solid var(--outline-variant); background:transparent; color:var(--on-surface-variant);
+  border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:500; cursor:pointer; white-space:nowrap;
+  font-family:inherit;
+}
+.pchip.on{ background: var(--secondary-container); color:var(--on-secondary-container); border-color:transparent; }
+
+.barchart{ display:flex; align-items:flex-end; gap:14px; padding: 18px 12px 6px; height: 158px; }
+.bargrp{ flex:1; display:flex; align-items:flex-end; justify-content:center; gap:5px; height:100%; position:relative; }
+.bar{ width:11px; border-radius:6px 6px 3px 3px; }
+.bar.i{ background: var(--primary); }
+.bar.o{ background: var(--tertiary); }
+.barlbl{ position:absolute; bottom:-20px; width:100%; text-align:center; font-size:10.5px; color:var(--on-surface-variant); }
+.chartlegend{ display:flex; gap:18px; font-size:11.5px; color:var(--on-surface-variant); padding: 22px 6px 0; }
+.chartlegend .li{ display:flex; align-items:center; gap:6px; }
+.chartlegend .li i{ width:9px; height:9px; border-radius:3px; }
+.chartlegend .li.inc i{ background: var(--primary); }
+.chartlegend .li.exp i{ background: var(--tertiary); }
+
+.donutrow{ display:flex; gap:18px; align-items:center; }
+.donut{
+  width:132px; height:132px; border-radius:50%; flex:0 0 132px; position:relative;
+  background: conic-gradient(var(--primary) 0 34.8%, #8A9B63 34.8% 49.2%, var(--tertiary) 49.2% 62.4%, #B08A6B 62.4% 71.3%, var(--secondary) 71.3% 74.3%, var(--surface-container-highest) 74.3% 100%);
+}
+html[data-theme="dark"] .donut{ background: conic-gradient(var(--primary) 0 34.8%, #7D8F58 34.8% 49.2%, var(--tertiary) 49.2% 62.4%, #9A7A5C 62.4% 71.3%, var(--secondary) 71.3% 74.3%, #282920 74.3% 100%); }
+.donut::after{
+  content:''; position:absolute; inset:26px; border-radius:50%;
+  background: var(--surface-container-low);
+}
+.donut .center{ position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.donut .center b{ font-size:15px; font-weight:500; }
+.donut .center span{ font-size:10px; color:var(--on-surface-variant); margin-top:1px; }
+.catlist{ flex:1; min-width:0; }
+.catrow{ display:flex; align-items:center; gap:10px; padding:6.5px 2px; }
+.catrow i{ width:10px; height:10px; border-radius:4px; flex:0 0 10px; }
+.catrow .n{ font-size:12.5px; font-weight:500; }
+.catrow .p{ margin-left:auto; font-size:12px; color:var(--on-surface-variant); }
+
+/* AI-карточка */
+.aicard{
+  display:flex; gap:12px; align-items:flex-start;
+  background: var(--secondary-container); color: var(--on-secondary-container);
+  border-radius:24px; padding:15px 16px; margin-top:12px;
+}
+.aicard .ico{ width:38px; height:38px; border-radius:13px; background: rgba(255,255,255,.45); display:flex; align-items:center; justify-content:center; flex:0 0 38px; }
+html[data-theme="dark"] .aicard .ico{ background: rgba(0,0,0,.22); }
+.aicard .ico svg{ width:20px; height:20px; }
+.aicard b{ display:block; font-size:13.5px; font-weight:500; margin-bottom:2px; }
+.aicard p{ margin:0; font-size:12px; line-height:1.5; opacity:.9; }
+
+/* ---------- Планирование: цели/бюджеты ---------- */
+.goalsum{ background: var(--primary-container); color: var(--on-primary-container); border-radius:24px; padding:16px 18px 15px; }
+.goalsum .row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; font-weight:500; opacity:.95; }
+.goalsum .big{ font-size:24px; font-weight:500; letter-spacing:-.3px; margin:4px 0 2px; }
+.goalcard{ position:relative; }
+.goalcard .top{ display:flex; gap:12px; align-items:flex-start; }
+.goalcard .ico{ width:42px; height:42px; border-radius:15px; background: var(--secondary-container); color:var(--on-secondary-container); display:flex; align-items:center; justify-content:center; flex:0 0 42px; }
+.goalcard .ico svg{ width:21px; height:21px; }
+.goalcard .ttl{ font-size:14.5px; font-weight:500; }
+.goalcard .meta{ font-size:11.5px; color:var(--on-surface-variant); margin-top:2px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.badge{
+  display:inline-flex; align-items:center; gap:3px; font-size:10px; font-weight:700; letter-spacing:.5px;
+  border-radius:6px; padding:2.5px 6px; text-transform:uppercase;
+}
+.badge.hi{ background: var(--primary-container); color: var(--on-primary-container); }
+.badge.md{ background: var(--secondary-container); color: var(--on-secondary-container); }
+.badge.err{ background: var(--error-container); color: var(--on-error-container); }
+.badge.ok{ background: var(--secondary-container); color: var(--on-secondary-container); }
+.goalcard .amt{ margin-left:auto; text-align:right; }
+.goalcard .amt .v{ font-size:14px; font-weight:500; }
+.goalcard .amt .t{ font-size:10.5px; color: var(--on-surface-variant); }
+
+.budgetcard .head{ display:flex; align-items:center; gap:10px; margin-bottom:2px; }
+.budgetcard .head .nm{ font-size:14.5px; font-weight:500; flex:1; }
+.budgetcard .head .st{ font-size:12px; font-weight:500; }
+.budgetcard .head .st.warn{ color: var(--tertiary); }
+.budgetcard .head .st.over{ color: var(--error); }
+.budgetcard .head .st.ok{ color: var(--on-surface-variant); }
+
+/* ---------- Добавление операции (шит) ---------- */
+.scrim{
+  position:absolute; inset:0; background:var(--scrim); z-index:8;
+  opacity:0; pointer-events:none; transition: opacity .25s ease;
+}
+.scrim.on{ opacity:1; pointer-events:auto; }
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; z-index:9;
+  height: 94%;
+  background: var(--surface-container-low);
+  border-radius: 28px 28px 0 0;
+  display:flex; flex-direction:column;
+  transform: translateY(102%);
+  transition: transform .3s cubic-bezier(.2,.9,.25,1);
+  box-shadow: var(--sh2);
+}
+.sheet.on{ transform: none; }
+.sheet .grab{ width:36px; height:4px; border-radius:2px; background: var(--outline-variant); margin:10px auto 4px; flex:0 0 auto; }
+.sheetbody{ flex:1; overflow-y:auto; padding: 4px 18px 18px; scrollbar-width:none; }
+.sheetbody::-webkit-scrollbar{ display:none; }
+
+.seg{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:4px;
+  background: var(--surface-container); border-radius:999px; padding:4px; margin-bottom:16px;
+}
+.segbtn{
+  border:0; background:transparent; cursor:pointer; font-family:inherit;
+  border-radius:999px; padding:9px 6px; font-size:13px; font-weight:500;
+  color: var(--on-surface-variant); display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.segbtn svg{ width:15px; height:15px; }
+.segbtn.on{ background: var(--secondary-container); color: var(--on-secondary-container); box-shadow: var(--sh1); }
+
+.amountbox{
+  display:flex; align-items:baseline; justify-content:center; gap:6px;
+  padding: 10px 0 14px;
+}
+.amountbox .cur{ font-size:22px; font-weight:400; color: var(--on-surface-variant); }
+.amountbox .val{ font-size:44px; font-weight:300; letter-spacing:-1px; line-height:1; }
+.amountbox .val b{ font-weight:500; }
+html[data-mode="income"] .amountbox .val{ color: var(--fin-income); }
+html[data-mode="expense"] .amountbox .val{ color: var(--fin-expense); }
+
+.keypad{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding: 2px 6px 10px; }
+.key{
+  border:0; cursor:pointer; font-family:'Roboto Mono','Roboto',monospace;
+  background: var(--surface-container); color: var(--on-surface);
+  border-radius:18px; height:52px; font-size:19px; font-weight:400;
+  display:flex; align-items:center; justify-content:center;
+  transition: background .15s;
+}
+.key:active{ background: var(--surface-container-highest); }
+.key.op{ color: var(--on-surface-variant); font-family:'Roboto'; font-size:17px; }
+
+.fieldlbl{ font-size:11.5px; font-weight:500; color:var(--on-surface-variant); margin: 14px 0 8px; letter-spacing:.3px; }
+.chips{ display:flex; gap:8px; overflow-x:auto; padding-bottom: 4px; scrollbar-width:none; }
+.chips::-webkit-scrollbar{ display:none; }
+.chip{
+  border:1px solid var(--outline-variant); background:transparent; color:var(--on-surface-variant);
+  border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:500; cursor:pointer; white-space:nowrap;
+  font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+}
+.chip svg{ width:15px; height:15px; }
+.chip.on{ background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+.rowfields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.staticfield{
+  background: var(--surface-container); border-radius:16px; padding: 11px 14px;
+  display:flex; align-items:center; gap:9px; font-size:13px; font-weight:500; color: var(--on-surface);
+}
+.staticfield svg{ width:17px; height:17px; color: var(--on-surface-variant); flex:0 0 17px; }
+.staticfield small{ display:block; font-size:10px; color:var(--on-surface-variant); font-weight:400; margin-bottom:1px; }
+.savebar{ display:flex; gap:10px; align-items:center; padding-top: 6px; }
+.btnfilled{
+  flex:1; border:0; cursor:pointer; font-family:inherit;
+  background: var(--primary); color: var(--on-primary);
+  border-radius:999px; padding: 15px; font-size:15px; font-weight:500;
+  box-shadow: var(--sh1); transition: filter .15s;
+}
+.btnfilled:active{ filter: brightness(.92); }
+.btnstar{
+  width:50px; height:50px; flex:0 0 50px; border-radius:999px; border:1px solid var(--outline-variant);
+  background:transparent; color: var(--on-surface-variant); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.btnstar svg{ width:21px; height:21px; }
+
+/* ---------- Экран «Ещё» ---------- */
+.morelist{ background: var(--surface-container-low); border-radius:24px; padding:8px; }
+.morerow{
+  display:flex; align-items:center; gap:14px; padding: 12px 12px; border-radius:18px; cursor:pointer;
+}
+.morerow:hover{ background: var(--surface-container); }
+.morerow .ico{ width:40px; height:40px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex:0 0 40px; }
+.morerow .ico svg{ width:19px; height:19px; }
+.morerow .t{ flex:1; font-size:14px; font-weight:500; }
+.morerow .d{ font-size:11px; color: var(--on-surface-variant); margin-top:1px; }
+.morerow .chev{ color: var(--outline); }
+.morerow .chev svg{ width:18px; height:18px; }
+.themeicon{ width:20px; height:20px; }
+
+/* Переключатель M3 */
+.m3switch{
+  position:relative; width:52px; height:32px; flex:0 0 52px; cursor:pointer;
+  border-radius:999px; background: var(--surface-container-highest);
+  border:2px solid var(--outline); transition: background .2s, border-color .2s;
+}
+.m3switch::after{
+  content:''; position:absolute; left:6px; top:50%; transform:translateY(-50%);
+  width:16px; height:16px; border-radius:50%; background: var(--outline);
+  transition: left .2s, width .2s, height .2s, background .2s;
+}
+.m3switch.on{ background: var(--primary); border-color: var(--primary); }
+.m3switch.on::after{ left:24px; width:22px; height:22px; background: var(--on-primary); }
+
+/* Поиск */
+.searchfield{
+  display:flex; align-items:center; gap:10px;
+  background: var(--surface-container-high);
+  border-radius:999px; padding: 12px 16px; margin-bottom:12px; color: var(--on-surface-variant);
+}
+.searchfield svg{ width:19px; height:19px; }
+.searchfield span{ font-size:14px; }
+
+/* Пустое состояние / сноска */
+.footnote{ text-align:center; font-size:11px; color: var(--outline); padding: 14px 0 4px; }
+.gesturebar{ height:4px; width:120px; border-radius:2px; background: var(--on-surface); opacity:.35; margin: 6px auto 4px; flex:0 0 auto; }
+
+/* Режим скриншота: полный экран без прокрутки */
+html.shot body{ background:#EDEEE2; align-items:flex-start; padding-top:0; }
+html.shot *{ transition:none !important; animation:none !important; }
+html.shot .screen{ box-shadow:none; height:auto; min-height:915px; }
+html.shot .screens{ position:static; flex:none; }
+html.shot .screen-page{ position:static; display:none; opacity:1; transform:none; }
+html.shot .screen-page.active{ display:flex; }
+html.shot .pagebody{ overflow:visible; }
+html.shot .sheet{ height:auto; }
+html.shot .sheetbody{ overflow:visible; }
+html.shot.addon .screens{ display:none; }
+html.shot.addon .screen{ min-height:0; }
+html.shot.addon .sheet{ position:static; transform:none; }
+html.shot.addon .sheet{ margin-top:0; }
+html.shot.addon .sheet .grab{ margin-bottom:10px; }
+</style>
+</head>
+<body>
+<!-- ==== SVG-иконки (Material-подобные, stroke 1.8) ==== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><path d="M3.5 10.5h13"/><circle cx="16.6" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5.5 13.5v5M12 6.5v12M18.5 10v8.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8.5 3.2v3.6M15.5 3.2v3.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6l4.9 4.9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h12.5M13.5 5l3.5 3.5-3.5 3.5M20 15.5H7.5M10.5 12L7 15.5l3.5 3.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2.5"/><circle cx="12" cy="12.5" r="2.6"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="6.5" ry="3.1"/><path d="M5.5 6.5v5c0 1.7 2.9 3.1 6.5 3.1s6.5-1.4 6.5-3.1v-5"/><path d="M5.5 11.5v5c0 1.7 2.9 3.1 6.5 3.1s6.5-1.4 6.5-3.1v-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 0-6 6v3.8l-1.8 3.2h15.6L18 13.3V9.5a6 6 0 0 0-6-6z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h5.5M14.5 8H20M4 16h1.5M10.5 16H20"/><circle cx="12" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10"/><path d="M20.5 6.5H8a4.5 4.5 0 0 0-4.5 4.5"/><path d="M7 21l-3.5-3.5L7 14"/><path d="M3.5 17.5H16a4.5 4.5 0 0 0 4.5-4.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6-4.6-1.9 4.6-1.9z" fill="currentColor" stroke="none"/><path d="M18.7 15.2l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4a8.5 8.5 0 1 0 9.5 9.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-3.6 4-5.5 7.5-5.5s6.2 1.9 7.5 5.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.9-2.9 8-7 10.8-4.1-2.8-7-5.9-7-10.8V5.8z"/><path d="M9 11.5l2.2 2.2 3.8-4"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 4v10M8.5 10.5L12 14l3.5-3.5M5 17.5v2h14v-2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4.5 19.5h15M16.5 3.5l4 4L8 20l-5 1 1-5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.5h9.3L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M9 17v2.5M15 17v2.5"/><circle cx="8.7" cy="14.2" r=".9" fill="currentColor" stroke="none"/><circle cx="15.3" cy="14.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10.5 9.3l5.2 2.7-5.2 2.7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="11.5" rx="3"/><path d="M8 5.5l4 3 4-3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 18h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9.5a11.5 11.5 0 0 1 16 0M6.8 12.4a7.5 7.5 0 0 1 10.4 0M9.6 15.3a3.5 3.5 0 0 1 4.8 0"/><circle cx="12" cy="18" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18.5v-2.2M8.7 18.5v-5.4M13.3 18.5V9.2M18 18.5V5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="17" height="8.5" rx="2.5"/><path d="M21.8 11v2.5"/><rect x="4.5" y="10" width="11" height="4.5" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="device" id="device">
+<div class="screen">
+
+  <!-- Статусбар -->
+  <div class="statusbar">
+    <span class="num">12:45</span>
+    <div class="sright">
+      <svg><use href="#i-signal"/></svg>
+      <svg><use href="#i-wifi"/></svg>
+      <svg><use href="#i-battery"/></svg>
+    </div>
+  </div>
+
+  <div class="app">
+  <div class="screens">
+
+  <!-- ================= ХАБ «УЧЁТ» → Обзор (главный экран) ================= -->
+  <section class="screen-page" id="scr-home" data-hub="acc" data-tab="home">
+    <div class="appbar">
+      <div class="avatar">АА</div>
+      <div class="grow">
+        <div class="title">Обзор</div>
+        <div class="subtitle">Все счета · FinTrack</div>
+      </div>
+      <svg width="22" height="22" style="color:var(--on-surface-variant)"><use href="#i-bell"/></svg>
+      <div class="monthchip num"><svg width="14" height="14"><use href="#i-calendar"/></svg>Ноябрь 2026</div>
+    </div>
+    <div class="hubtabs" data-tabs="acc">
+      <button class="hubtab on" data-tab="home">Обзор</button>
+      <button class="hubtab" data-tab="calendar">Календарь</button>
+      <button class="hubtab" data-tab="operations">Операции</button>
+    </div>
+    <div class="pagebody">
+      <div class="herobalance">
+        <div class="label">Общий баланс</div>
+        <div class="amount num">180 250 ₽</div>
+        <div class="sub">
+          <span class="delta num"><svg><use href="#i-up"/></svg>+12 400 ₽ за ноябрь</span>
+          <span>Свободно 118 550 ₽ · резерв целей 61 700 ₽</span>
+        </div>
+      </div>
+
+      <div class="kpirow">
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--fin-income)"><use href="#i-up"/></svg>Доходы</div>
+          <div class="v num" style="color:var(--fin-income)">+96 500 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--fin-expense)"><use href="#i-down"/></svg>Расходы</div>
+          <div class="v num" style="color:var(--fin-expense)">−63 500 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--on-surface-variant)"><use href="#i-chart"/></svg>Чистый</div>
+          <div class="v num">+33 000 ₽</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Прогноз на 30 ноября</div>
+        <div style="display:flex;align-items:baseline;gap:10px">
+          <div style="font-size:24px;font-weight:500" class="num">≈ 164 400 ₽</div>
+          <div style="margin-left:auto;font-size:11.5px;color:var(--on-surface-variant)">при текущем темпе</div>
+        </div>
+        <div class="progress" style="margin-top:12px"><div class="fill" style="width:80%"></div></div>
+        <div class="progressmeta"><span>Темп <b class="num">2 646 ₽/день</b></span><span>Осталось <b class="num">6 дней</b></span></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Бюджеты месяца</div>
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <div style="font-size:18px;font-weight:500" class="num">50 300 из 61 000 ₽</div>
+          <div style="margin-left:auto;font-size:12px;color:var(--tertiary);font-weight:500" class="num">82%</div>
+        </div>
+        <div class="progress warn"><div class="fill" style="width:82%"></div></div>
+        <div class="progressmeta"><span>Осталось <b class="num">10 700 ₽</b></span><span>Лимит по 6 категориям</span></div>
+      </div>
+
+      <div class="sectionhead">
+        <h2>Счета</h2>
+        <a class="link" href="#">Все <svg><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="accgrid">
+        <div class="acccard t1">
+          <div class="ico"><svg><use href="#i-card"/></svg></div>
+          <div class="nm">Основная карта</div>
+          <div class="bal num">112 400 ₽</div>
+          <div class="typ">Дебетовая · Visa</div>
+        </div>
+        <div class="acccard t2">
+          <div class="ico"><svg><use href="#i-cash"/></svg></div>
+          <div class="nm">Наличные</div>
+          <div class="bal num">8 250 ₽</div>
+          <div class="typ">Кошелёк</div>
+        </div>
+        <div class="acccard t3">
+          <div class="ico"><svg><use href="#i-coins"/></svg></div>
+          <div class="nm">Сбережения</div>
+          <div class="bal num">61 700 ₽</div>
+          <div class="typ">Резерв под цели</div>
+        </div>
+        <div class="acccard t4">
+          <div class="ico"><svg><use href="#i-card"/></svg></div>
+          <div class="nm">Кредитная</div>
+          <div class="bal num">−2 100 ₽</div>
+          <div class="typ">Доступно 18 900 ₽</div>
+        </div>
+      </div>
+
+      <div class="sectionhead">
+        <h2>Последние операции</h2>
+        <a class="link" href="#">Все <svg><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="txlist">
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-cup"/></svg></div>
+          <div class="mid"><div class="t1">Кофе</div><div class="t2">Сегодня · Основная карта</div></div>
+          <div class="amt out num">−340 ₽</div>
+        </div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-cart"/></svg></div>
+          <div class="mid"><div class="t1">Продукты</div><div class="t2">Вчера · Пятёрочка</div></div>
+          <div class="amt out num">−2 140 ₽</div>
+        </div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-bus"/></svg></div>
+          <div class="mid"><div class="t1">Такси</div><div class="t2">22 ноября · Основная карта</div></div>
+          <div class="amt out num">−480 ₽</div>
+        </div>
+        <div class="txitem tr">
+          <div class="ico"><svg><use href="#i-swap"/></svg></div>
+          <div class="mid"><div class="t1">Перевод на сбережения</div><div class="t2">20 ноября · Основная → Сбережения</div></div>
+          <div class="amt tr num">−5 000 ₽</div>
+        </div>
+        <div class="txitem in">
+          <div class="ico"><svg><use href="#i-up"/></svg></div>
+          <div class="mid"><div class="t1">Зарплата</div><div class="t2">13 ноября · Основная карта</div></div>
+          <div class="amt in num">+85 000 ₽</div>
+        </div>
+        <div class="txitem in">
+          <div class="ico"><svg><use href="#i-note"/></svg></div>
+          <div class="mid"><div class="t1">Подработка</div><div class="t2">5 ноября · Наличные</div></div>
+          <div class="amt in num">+11 500 ₽</div>
+        </div>
+      </div>
+      <div class="footnote">Ещё 106 операций в ноябре</div>
+    </div>
+  </section>
+
+  <!-- ================= ХАБ «УЧЁТ» → Календарь ================= -->
+  <section class="screen-page" id="scr-calendar" data-hub="acc" data-tab="calendar">
+    <div class="appbar">
+      <div class="grow">
+        <div class="title">Календарь</div>
+        <div class="subtitle">Финансовая активность по дням</div>
+      </div>
+      <div class="monthchip num"><svg width="14" height="14"><use href="#i-calendar"/></svg>Ноябрь 2026</div>
+    </div>
+    <div class="hubtabs" data-tabs="acc">
+      <button class="hubtab" data-tab="home">Обзор</button>
+      <button class="hubtab on" data-tab="calendar">Календарь</button>
+      <button class="hubtab" data-tab="operations">Операции</button>
+    </div>
+    <div class="pagebody">
+      <div class="calhead">
+        <button class="iconbtn" aria-label="Предыдущий месяц"><svg><use href="#i-back"/></svg></button>
+        <div class="m">Ноябрь 2026</div>
+        <button class="iconbtn" aria-label="Следующий месяц"><svg><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="calgrid" id="calgrid"></div>
+      <div class="callegend">
+        <span><i class="in"></i>доход</span>
+        <span><i class="out"></i>расход</span>
+        <span><i class="tr"></i>перевод</span>
+        <span style="margin-left:auto">сегодня — обводка</span>
+      </div>
+      <div id="daydetail" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ================= ХАБ «УЧЁТ» → Операции ================= -->
+  <section class="screen-page" id="scr-operations" data-hub="acc" data-tab="operations">
+    <div class="appbar">
+      <div class="grow">
+        <div class="title">Операции</div>
+        <div class="subtitle">Поиск и фильтры по 112 операциям</div>
+      </div>
+      <svg width="22" height="22" style="color:var(--on-surface-variant)"><use href="#i-sliders"/></svg>
+    </div>
+    <div class="hubtabs" data-tabs="acc">
+      <button class="hubtab" data-tab="home">Обзор</button>
+      <button class="hubtab" data-tab="calendar">Календарь</button>
+      <button class="hubtab on" data-tab="operations">Операции</button>
+    </div>
+    <div class="pagebody">
+      <div class="searchfield"><svg><use href="#i-search"/></svg><span>Поиск по операциям</span></div>
+      <div class="periodchips">
+        <button class="pchip on">Все</button>
+        <button class="pchip">Расходы</button>
+        <button class="pchip">Доходы</button>
+        <button class="pchip">Переводы</button>
+        <button class="pchip">Регулярные</button>
+      </div>
+      <div class="txlist">
+        <div class="daygroup">Сегодня, 24 ноября <b class="num">−340 ₽</b></div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-cup"/></svg></div>
+          <div class="mid"><div class="t1">Кофе</div><div class="t2">Основная карта · Кафе</div></div>
+          <div class="amt out num">−340 ₽</div>
+        </div>
+        <div class="daygroup">Вчера, 23 ноября <b class="num">−2 140 ₽</b></div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-cart"/></svg></div>
+          <div class="mid"><div class="t1">Продукты</div><div class="t2">Пятёрочка · Необходимое</div></div>
+          <div class="amt out num">−2 140 ₽</div>
+        </div>
+        <div class="daygroup">22 ноября <b class="num">−480 ₽</b></div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-bus"/></svg></div>
+          <div class="mid"><div class="t1">Такси</div><div class="t2">Основная карта · Транспорт</div></div>
+          <div class="amt out num">−480 ₽</div>
+        </div>
+        <div class="daygroup">20 ноября <b class="num">−5 000 ₽</b></div>
+        <div class="txitem tr">
+          <div class="ico"><svg><use href="#i-swap"/></svg></div>
+          <div class="mid"><div class="t1">Перевод на сбережения</div><div class="t2">Основная → Сбережения</div></div>
+          <div class="amt tr num">−5 000 ₽</div>
+        </div>
+        <div class="daygroup">13 ноября <b class="num">+85 000 ₽</b></div>
+        <div class="txitem in">
+          <div class="ico"><svg><use href="#i-up"/></svg></div>
+          <div class="mid"><div class="t1">Зарплата</div><div class="t2">Основная карта · Регулярная</div></div>
+          <div class="amt in num">+85 000 ₽</div>
+        </div>
+        <div class="daygroup">5 ноября <b class="num">+11 500 ₽</b></div>
+        <div class="txitem in">
+          <div class="ico"><svg><use href="#i-note"/></svg></div>
+          <div class="mid"><div class="t1">Подработка</div><div class="t2">Наличные · Доход</div></div>
+          <div class="amt in num">+11 500 ₽</div>
+        </div>
+        <div class="daygroup">3 ноября <b class="num">−35 000 ₽</b></div>
+        <div class="txitem out">
+          <div class="ico"><svg><use href="#i-repeat"/></svg></div>
+          <div class="mid"><div class="t1">Аренда квартиры</div><div class="t2">Основная карта · Регулярная</div></div>
+          <div class="amt out num">−35 000 ₽</div>
+        </div>
+      </div>
+      <div class="footnote">Найдено: 7 из 112 операций · Ноябрь 2026</div>
+    </div>
+  </section>
+
+  <!-- ================= ХАБ «АНАЛИТИКА» ================= -->
+  <section class="screen-page" id="scr-analytics" data-hub="ana" data-tab="overview">
+    <div class="appbar">
+      <div class="grow">
+        <div class="title">Аналитика</div>
+        <div class="subtitle">Ноябрь · все счета</div>
+      </div>
+      <svg width="22" height="22" style="color:var(--on-surface-variant)"><use href="#i-chart"/></svg>
+    </div>
+    <div class="pagebody">
+      <div class="periodchips">
+        <button class="pchip on">Месяц</button>
+        <button class="pchip">3 месяца</button>
+        <button class="pchip">6 месяцев</button>
+        <button class="pchip">Год</button>
+        <button class="pchip">Всё время</button>
+      </div>
+
+      <div class="kpirow">
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--fin-income)"><use href="#i-up"/></svg>Доходы</div>
+          <div class="v num" style="color:var(--fin-income)">96 500 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--fin-expense)"><use href="#i-down"/></svg>Расходы</div>
+          <div class="v num" style="color:var(--fin-expense)">63 500 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="l"><svg style="color:var(--on-surface-variant)"><use href="#i-target"/></svg>Сбережения</div>
+          <div class="v num">34%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Динамика за 6 месяцев</div>
+        <div class="barchart">
+          <div class="bargrp"><div class="bar i" style="height:71px"></div><div class="bar o" style="height:58px"></div><div class="barlbl">Июн</div></div>
+          <div class="bargrp"><div class="bar i" style="height:89px"></div><div class="bar o" style="height:67px"></div><div class="barlbl">Июл</div></div>
+          <div class="bargrp"><div class="bar i" style="height:81px"></div><div class="bar o" style="height:69px"></div><div class="barlbl">Авг</div></div>
+          <div class="bargrp"><div class="bar i" style="height:96px"></div><div class="bar o" style="height:64px"></div><div class="barlbl">Сен</div></div>
+          <div class="bargrp"><div class="bar i" style="height:105px"></div><div class="bar o" style="height:70px"></div><div class="barlbl">Окт</div></div>
+          <div class="bargrp"><div class="bar i" style="height:110px"></div><div class="bar o" style="height:72px"></div><div class="barlbl">Ноя</div></div>
+        </div>
+        <div class="chartlegend">
+          <div class="li inc"><i></i>Доходы</div>
+          <div class="li exp"><i></i>Расходы</div>
+          <div class="li" style="margin-left:auto;color:var(--on-surface-variant)">₽ · тыс.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Структура расходов</div>
+        <div class="donutrow">
+          <div class="donut">
+            <div class="center"><b class="num">63 500 ₽</b><span>за ноябрь</span></div>
+          </div>
+          <div class="catlist">
+            <div class="catrow"><i style="background:var(--primary)"></i><div class="n">Продукты</div><div class="p num">22 100 ₽ · 35%</div></div>
+            <div class="catrow"><i style="background:#8A9B63"></i><div class="n">Кафе</div><div class="p num">9 130 ₽ · 14%</div></div>
+            <div class="catrow"><i style="background:var(--tertiary)"></i><div class="n">Развлечения</div><div class="p num">8 400 ₽ · 13%</div></div>
+            <div class="catrow"><i style="background:#B08A6B"></i><div class="n">Транспорт</div><div class="p num">5 680 ₽ · 9%</div></div>
+            <div class="catrow"><i style="background:var(--secondary)"></i><div class="n">Подписки</div><div class="p num">1 890 ₽ · 3%</div></div>
+            <div class="catrow"><i style="background:var(--surface-container-highest)"></i><div class="n">Прочее</div><div class="p num">13 200 ₽ · 21%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aicard">
+        <div class="ico"><svg><use href="#i-spark"/></svg></div>
+        <div>
+          <b>Инсайты FinTrack</b>
+          <p>Норма сбережений 34% — выше ориентира 20%. Расходы на транспорт выросли на 18% к прошлому месяцу: 3 из 5 поездок — такси. Крупнейшая категория месяца — продукты (22 100 ₽).</p>
+        </div>
+      </div>
+      <div class="footnote">Локальный анализ · данные не покидают устройство</div>
+    </div>
+  </section>
+  <!-- ================= ХАБ «ПЛАНИРОВАНИЕ» ================= -->
+  <section class="screen-page" id="scr-planning" data-hub="plan">
+    <div class="appbar">
+      <div class="grow">
+        <div class="title">Планирование</div>
+        <div class="subtitle">Цели · Бюджеты · Регулярные</div>
+      </div>
+      <svg width="22" height="22" style="color:var(--on-surface-variant)"><use href="#i-target"/></svg>
+    </div>
+    <div class="hubtabs" data-tabs="plan">
+      <button class="hubtab on" data-ptab="goals">Цели</button>
+      <button class="hubtab" data-ptab="budgets">Бюджеты</button>
+      <button class="hubtab" data-ptab="recurring">Регулярные</button>
+    </div>
+    <div class="pagebody">
+
+      <div class="ptab" id="ptab-goals">
+        <div class="goalsum">
+          <div class="row"><span>Накоплено по целям</span><span>из 230 000 ₽</span></div>
+          <div class="big num">61 700 ₽</div>
+          <div class="progress" style="background:rgba(255,255,255,.45);margin:8px 0 4px"><div class="fill" style="background:var(--primary);width:27%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;opacity:.95"><span>27% от общей суммы целей</span><span class="num">рекомендуется 6 600 ₽/мес</span></div>
+        </div>
+
+        <div class="sectionhead"><h2>Активные цели</h2><a class="link" href="#">Все <svg><use href="#i-chev"/></svg></a></div>
+        <div class="card goalcard">
+          <div class="top">
+            <div class="ico"><svg><use href="#i-book"/></svg></div>
+            <div class="grow">
+              <div class="ttl">Ноутбук</div>
+              <div class="meta"><span class="badge hi">Высокий</span><span>до 15 марта 2027</span></div>
+            </div>
+            <div class="amt"><div class="v num">35 000 ₽</div><div class="t num">из 80 000 ₽</div></div>
+          </div>
+          <div class="progress"><div class="fill" style="width:44%"></div></div>
+          <div class="progressmeta"><span><b class="num">44%</b> · осталось 45 000 ₽</span><span>≈ 5 600 ₽/мес до срока</span></div>
+        </div>
+        <div class="card goalcard">
+          <div class="top">
+            <div class="ico"><svg><use href="#i-coins"/></svg></div>
+            <div class="grow">
+              <div class="ttl">Резервный фонд</div>
+              <div class="meta"><span class="badge md">Средний</span><span>без дедлайна</span></div>
+            </div>
+            <div class="amt"><div class="v num">15 000 ₽</div><div class="t num">из 100 000 ₽</div></div>
+          </div>
+          <div class="progress"><div class="fill" style="width:15%"></div></div>
+          <div class="progressmeta"><span><b class="num">15%</b> · ещё 85 000 ₽</span><span>учитывается в балансе</span></div>
+        </div>
+        <div class="card goalcard">
+          <div class="top">
+            <div class="ico"><svg><use href="#i-sun"/></svg></div>
+            <div class="grow">
+              <div class="ttl">Путешествие</div>
+              <div class="meta"><span class="badge ok">Низкий</span><span>лето 2027</span></div>
+            </div>
+            <div class="amt"><div class="v num">11 700 ₽</div><div class="t num">из 50 000 ₽</div></div>
+          </div>
+          <div class="progress"><div class="fill" style="width:23%"></div></div>
+          <div class="progressmeta"><span><b class="num">23%</b> · осталось 38 300 ₽</span><span>≈ 4 300 ₽/мес</span></div>
+        </div>
+        <button class="btnfilled" style="background:var(--secondary-container);color:var(--on-secondary-container);box-shadow:none;margin-top:6px">
+          <span style="display:inline-flex;align-items:center;gap:8px"><svg width="18" height="18"><use href="#i-plus"/></svg>Новая цель</span>
+        </button>
+      </div>
+
+      <div class="ptab" id="ptab-budgets" hidden>
+        <div class="card">
+          <div class="eyebrow">Сводка за ноябрь</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <div style="font-size:18px;font-weight:500" class="num">50 300 из 61 000 ₽</div>
+            <div style="margin-left:auto;font-size:12px;color:var(--tertiary);font-weight:500" class="num">82%</div>
+          </div>
+          <div class="progress warn"><div class="fill" style="width:82%"></div></div>
+          <div class="progressmeta"><span>Осталось <b class="num">10 700 ₽</b></span><span>6 активных бюджетов</span></div>
+        </div>
+
+        <div class="sectionhead"><h2>По категориям</h2><a class="link" href="#">Изменить <svg><use href="#i-chev"/></svg></a></div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Продукты</div><div class="st ok num">79%</div></div>
+          <div class="progress"><div class="fill" style="width:79%"></div></div>
+          <div class="progressmeta"><span>22 100 из 28 000 ₽</span><span>осталось 5 900 ₽</span></div>
+        </div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Кафе</div><div class="st warn num">91%</div></div>
+          <div class="progress warn"><div class="fill" style="width:91%"></div></div>
+          <div class="progressmeta"><span>9 130 из 10 000 ₽</span><span>осталось 870 ₽</span></div>
+        </div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Развлечения</div><div class="st warn num">84%</div></div>
+          <div class="progress warn"><div class="fill" style="width:84%"></div></div>
+          <div class="progressmeta"><span>8 400 из 10 000 ₽</span><span>осталось 1 600 ₽</span></div>
+        </div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Подписки</div><div class="st warn num">94%</div></div>
+          <div class="progress warn"><div class="fill" style="width:94%"></div></div>
+          <div class="progressmeta"><span>1 890 из 2 000 ₽</span><span>осталось 110 ₽</span></div>
+        </div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Здоровье</div><div class="st over num">103%</div></div>
+          <div class="progress over"><div class="fill" style="width:100%"></div></div>
+          <div class="progressmeta"><span>3 100 из 3 000 ₽</span><span style="color:var(--error)">превышение на 100 ₽</span></div>
+        </div>
+        <div class="card budgetcard">
+          <div class="head"><div class="nm">Транспорт</div><div class="st ok num">71%</div></div>
+          <div class="progress"><div class="fill" style="width:71%"></div></div>
+          <div class="progressmeta"><span>5 680 из 8 000 ₽</span><span>осталось 2 320 ₽</span></div>
+        </div>
+        <div class="footnote">Порог предупреждения: 80% лимита категории</div>
+      </div>
+
+      <div class="ptab" id="ptab-recurring" hidden>
+        <div class="sectionhead"><h2>Активные регулярные</h2><a class="link" href="#">Все <svg><use href="#i-chev"/></svg></a></div>
+        <div class="txlist">
+          <div class="txitem out">
+            <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-repeat"/></svg></div>
+            <div class="mid"><div class="t1">Аренда квартиры</div><div class="t2">Ежемесячно · след. платёж 1 декабря</div></div>
+            <div class="amt out num">−35 000 ₽</div>
+          </div>
+          <div class="txitem in">
+            <div class="ico" style="background:var(--primary-container);color:var(--on-primary-container)"><svg><use href="#i-repeat"/></svg></div>
+            <div class="mid"><div class="t1">Зарплата</div><div class="t2">Ежемесячно · 5 число · след. 5 декабря</div></div>
+            <div class="amt in num">+85 000 ₽</div>
+          </div>
+          <div class="txitem out">
+            <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-repeat"/></svg></div>
+            <div class="mid"><div class="t1">Подписка на музыку</div><div class="t2">Ежемесячно · след. 25 ноября</div></div>
+            <div class="amt out num">−299 ₽</div>
+          </div>
+          <div class="txitem out">
+            <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-repeat"/></svg></div>
+            <div class="mid"><div class="t1">Интернет</div><div class="t2">Ежемесячно · след. 20 декабря</div></div>
+            <div class="amt out num">−650 ₽</div>
+          </div>
+        </div>
+        <div class="aicard" style="margin-top:14px">
+          <div class="ico"><svg><use href="#i-clock"/></svg></div>
+          <div><b>Автоматизация включена</b><p>Просроченные платежи создаёт фоновый воркер WorkManager: транзакции появятся без ручного ввода.</p></div>
+        </div>
+        <div class="footnote">4 активных регулярных операции</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ХАБ «ЕЩЁ» ================= -->
+  <section class="screen-page" id="scr-more" data-hub="more">
+    <div class="appbar">
+      <div class="avatar">АА</div>
+      <div class="grow">
+        <div class="title">Ещё</div>
+        <div class="subtitle">Сервисы и настройки</div>
+      </div>
+      <svg width="22" height="22" style="color:var(--on-surface-variant)"><use href="#i-sliders"/></svg>
+    </div>
+    <div class="pagebody">
+      <div class="morelist">
+        <div class="morerow">
+          <div class="ico" style="background:var(--primary-container);color:var(--on-primary-container)"><svg><use href="#i-card"/></svg></div>
+          <div class="grow"><div class="t">Счета</div><div class="d">4 счёта · управление и порядок</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--secondary-container);color:var(--on-secondary-container)"><svg><use href="#i-dots"/></svg></div>
+          <div class="grow"><div class="t">Категории и правила</div><div class="d">Расходные и доходные · правила классификации</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-star"/></svg></div>
+          <div class="grow"><div class="t">Избранное</div><div class="d">Шаблоны частых операций</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--primary-container);color:var(--on-primary-container)"><svg><use href="#i-spark"/></svg></div>
+          <div class="grow"><div class="t">AI-анализ финансов</div><div class="d">Инсайты · рекомендации · предупреждения</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--secondary-container);color:var(--on-secondary-container)"><svg><use href="#i-chart"/></svg></div>
+          <div class="grow"><div class="t">История баланса</div><div class="d">Интерактивный график по периодам</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-backup"/></svg></div>
+          <div class="grow"><div class="t">Backup и CSV</div><div class="d">Резервные копии JSON · экспорт операций</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--error-container);color:var(--on-error-container)"><svg><use href="#i-shield"/></svg></div>
+          <div class="grow"><div class="t">Безопасность</div><div class="d">PIN-код · биометрия · автоблокировка</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--secondary-container);color:var(--on-secondary-container)"><svg><use href="#i-moon"/></svg></div>
+          <div class="grow"><div class="t">Тёмная тема</div><div class="d">Material You · тон «Olive»</div></div>
+          <div class="m3switch" id="themeswitch" role="switch" aria-label="Тёмная тема"></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--primary-container);color:var(--on-primary-container)"><svg><use href="#i-sliders"/></svg></div>
+          <div class="grow"><div class="t">Настройка экрана</div><div class="d">Виджеты главного экрана и порядок</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+        <div class="morerow">
+          <div class="ico" style="background:var(--tertiary-container);color:var(--on-tertiary-container)"><svg><use href="#i-note"/></svg></div>
+          <div class="grow"><div class="t">О приложении</div><div class="d">Справочник возможностей FinTrack</div></div>
+          <div class="chev"><svg><use href="#i-chev"/></svg></div>
+        </div>
+      </div>
+      <div class="footnote">FinTrack 4.0 «Olive» · прототип концепции</div>
+    </div>
+  </section>
+
+  </div><!-- /screens -->
+
+  <!-- ================= Шит «Добавление операции» ================= -->
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="addsheet" role="dialog" aria-label="Добавление операции">
+    <div class="grab"></div>
+    <div class="sheetbody">
+      <div class="seg" id="modeseg">
+        <button class="segbtn on" data-mode="expense"><svg><use href="#i-down"/></svg>Расход</button>
+        <button class="segbtn" data-mode="income"><svg><use href="#i-up"/></svg>Доход</button>
+        <button class="segbtn" data-mode="transfer"><svg><use href="#i-swap"/></svg>Перевод</button>
+      </div>
+      <div class="amountbox">
+        <div class="val num" id="amountval">1 240</div>
+        <div class="cur">₽</div>
+      </div>
+      <div class="keypad" id="keypad">
+        <button class="key num">1</button><button class="key num">2</button><button class="key num">3</button>
+        <button class="key num">4</button><button class="key num">5</button><button class="key num">6</button>
+        <button class="key num">7</button><button class="key num">8</button><button class="key num">9</button>
+        <button class="key">,</button><button class="key num">0</button><button class="key op"><svg width="22" height="22" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button>
+      </div>
+
+      <div class="fieldlbl">Категория</div>
+      <div class="chips" id="catchips">
+        <button class="chip on"><svg><use href="#i-cart"/></svg>Продукты</button>
+        <button class="chip"><svg><use href="#i-cup"/></svg>Кафе</button>
+        <button class="chip"><svg><use href="#i-bus"/></svg>Транспорт</button>
+        <button class="chip"><svg><use href="#i-sub"/></svg>Подписки</button>
+        <button class="chip"><svg><use href="#i-play"/></svg>Развлечения</button>
+        <button class="chip"><svg><use href="#i-book"/></svg>Образование</button>
+        <button class="chip"><svg><use href="#i-dots"/></svg>Другое</button>
+      </div>
+
+      <div class="fieldlbl">Счёт и дата</div>
+      <div class="rowfields">
+        <div class="staticfield"><svg><use href="#i-card"/></svg><div><small>Счёт</small>Основная · 112 400 ₽</div></div>
+        <div class="staticfield"><svg><use href="#i-calendar"/></svg><div><small>Дата</small>Сегодня, 24 ноября</div></div>
+      </div>
+
+      <div class="fieldlbl">Классификация расхода</div>
+      <div class="chips" id="clsfchips">
+        <button class="chip on">Необходимые</button>
+        <button class="chip">Желания</button>
+        <button class="chip">Импульсивные</button>
+        <button class="chip">Регулярные</button>
+      </div>
+
+      <div class="fieldlbl">Заметка</div>
+      <div class="staticfield"><svg><use href="#i-note"/></svg><div><small>Опционально</small>Пятёрочка, продукты на неделю</div></div>
+
+      <div class="savebar">
+        <button class="btnstar" aria-label="Сохранить шаблон"><svg><use href="#i-star"/></svg></button>
+        <button class="btnfilled">Сохранить операцию</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Нижняя навигация + FAB ================= -->
+  <div class="bottomnav" id="bottomnav">
+    <button class="navitem on" data-nav="acc">
+      <div class="pill"><svg><use href="#i-wallet"/></svg></div><span>Учёт</span>
+    </button>
+    <button class="navitem" data-nav="ana">
+      <div class="pill"><svg><use href="#i-chart"/></svg></div><span>Аналитика</span>
+    </button>
+    <div class="fabdock">
+      <button class="fab" id="fabbtn" aria-label="Добавить операцию"><svg><use href="#i-plus"/></svg></button>
+    </div>
+    <button class="navitem" data-nav="plan">
+      <div class="pill"><svg><use href="#i-target"/></svg></div><span>Планирование</span>
+    </button>
+    <button class="navitem" data-nav="more">
+      <div class="pill"><svg><use href="#i-dots"/></svg></div><span>Ещё</span>
+    </button>
+  </div>
+  <div class="gesturebar"></div>
+
+  </div><!-- /app -->
+</div><!-- /screen -->
+</div><!-- /device -->
+
+<script>
+(function(){
+  'use strict';
+  var state = {
+    hub: 'acc',
+    tabs: { acc: 'home', plan: 'goals' },
+    ptab: 'goals',
+    theme: 'light',
+    mode: 'expense',
+    add: false,
+    day: 13
+  };
+
+  /* ---------- Данные календаря (ноябрь 2026) ---------- */
+  var DAY_OPS = {
+    2:[{t:'out',ic:'i-cup',n:'Кофе',s:340}],
+    3:[{t:'out',ic:'i-repeat',n:'Аренда квартиры',s:35000,d:'Основная карта · Регулярная'}],
+    5:[{t:'in',ic:'i-note',n:'Подработка',s:11500,d:'Наличные · Доход'}],
+    6:[{t:'out',ic:'i-cart',n:'Продукты',s:3140,d:'Пятёрочка · Необходимое'}],
+    8:[{t:'out',ic:'i-play',n:'Кино',s:900,d:'Развлечения'}],
+    10:[{t:'out',ic:'i-cup',n:'Бизнес-ланч',s:920,d:'Столовая'}],
+    12:[{t:'out',ic:'i-cart',n:'Продукты',s:2480,d:'ВкусВилл'}],
+    13:[{t:'in',ic:'i-up',n:'Зарплата',s:85000,d:'Основная карта · Регулярная'},
+        {t:'out',ic:'i-cup',n:'Кофе',s:340,d:'Кофейня у офиса'},
+        {t:'out',ic:'i-cup',n:'Бизнес-ланч',s:920,d:'Столовая'}],
+    15:[{t:'out',ic:'i-bus',n:'Метро',s:120,d:'Транспорт'}],
+    16:[{t:'out',ic:'i-sub',n:'Подписки',s:649,d:'Музыка + облако'}],
+    17:[{t:'out',ic:'i-play',n:'Развлечения',s:4200,d:'Караоке с друзьями'}],
+    18:[{t:'out',ic:'i-cart',n:'Продукты',s:3210,d:'Ашан'}],
+    19:[{t:'out',ic:'i-cup',n:'Кофе',s:340,d:'Кофейня'}],
+    20:[{t:'tr',ic:'i-swap',n:'Перевод на сбережения',s:5000,d:'Основная → Сбережения'}],
+    22:[{t:'out',ic:'i-bus',n:'Такси',s:480,d:'Основная карта'}],
+    23:[{t:'out',ic:'i-cart',n:'Продукты',s:2140,d:'Пятёрочка'}],
+    24:[{t:'out',ic:'i-cup',n:'Кофе',s:340,d:'Основная карта'}]
+  };
+  var WD = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+
+  function money(n){ var s = String(Math.round(n)); return s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽'; }
+
+  function renderCalendar(){
+    var grid = document.getElementById('calgrid');
+    var html = '';
+    ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(function(w){ html += '<div class="wd">'+w+'</div>'; });
+    var first = new Date(2026, 10, 1);
+    var offset = (first.getDay() + 6) % 7;          // Пн — первый день недели
+    for (var i = 0; i < offset; i++) html += '<div class="day out"></div>';
+    var today = new Date();
+    for (var d = 1; d <= 30; d++){
+      var ops = DAY_OPS[d] || [];
+      var dots = '';
+      var seen = {};
+      ops.forEach(function(o){ if(!seen[o.t]) { seen[o.t]=1; dots += '<i class="'+o.t+'"></i>'; } });
+      var cls = 'day';
+      if (today.getFullYear()===2026 && today.getMonth()===10 && today.getDate()===d) cls += ' today';
+      if (d === state.day) cls += ' sel';
+      html += '<button class="'+cls+'" data-day="'+d+'">'+d+'<div class="dots">'+dots+'</div></button>';
+    }
+    grid.innerHTML = html;
+    grid.querySelectorAll('.day[data-day]').forEach(function(b){
+      b.addEventListener('click', function(){ state.day = +b.dataset.day; renderCalendar(); renderDayDetail(); });
+    });
+  }
+
+  function renderDayDetail(){
+    var box = document.getElementById('daydetail');
+    var d = state.day, ops = DAY_OPS[d] || [];
+    var date = new Date(2026, 10, d);
+    var inc = 0, out = 0, tr = 0;
+    ops.forEach(function(o){
+      if (o.t === 'in') inc += o.s;
+      else if (o.t === 'tr') tr += o.s;
+      else out += o.s;
+    });
+    var net = inc - out - tr;
+    var head = '<div class="card" style="margin-top:0">' +
+      '<div style="display:flex;align-items:baseline;gap:8px">' +
+        '<div style="font-size:16px;font-weight:500">'+WD[(date.getDay()+6)%7]+', '+d+' ноября</div>' +
+        '<div style="margin-left:auto;font-size:12px;color:'+(net>=0?'var(--fin-income)':'var(--fin-expense)')+';font-weight:500" class="num">'+ (net>=0?'+':'−') + money(Math.abs(net)).replace('\u00A0₽','') + '\u00A0₽</div>' +
+      '</div>' +
+      '<div class="progressmeta" style="margin:8px 0 4px"><span>Доходы <b class="num" style="color:var(--fin-income)">+'+money(inc)+'</b></span>' +
+      '<span>Расходы <b class="num" style="color:var(--fin-expense)">−'+money(out)+'</b></span>' +
+      (tr ? '<span>Переводы <b class="num" style="color:var(--fin-transfer)">−'+money(tr)+'</b></span>' : '') + '</div>';
+    var list = ops.length
+      ? '<div class="txlist" style="margin-top:10px">' + ops.map(function(o){
+          return '<div class="txitem '+o.t+'"><div class="ico"><svg><use href="#'+o.ic+'"/></svg></div>' +
+            '<div class="mid"><div class="t1">'+o.n+'</div><div class="t2">'+(o.d||'')+'</div></div>' +
+            '<div class="amt '+o.t+' num">'+(o.t==='in'?'+':'−')+money(o.s)+'</div></div>';
+        }).join('') + '</div>'
+      : '<div class="footnote">В этот день операций не было</div>';
+    box.innerHTML = head + list + '</div>';
+  }
+
+  /* ---------- Применение состояния ---------- */
+  function apply(){
+    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.mode = state.mode;
+    var scr = {
+      'acc/home':'scr-home', 'acc/calendar':'scr-calendar', 'acc/operations':'scr-operations',
+      'ana':'scr-analytics', 'plan':'scr-planning', 'more':'scr-more'
+    };
+    var key = state.hub === 'acc' ? 'acc/'+state.tabs.acc : state.hub;
+    document.querySelectorAll('.screen-page').forEach(function(s){ s.classList.toggle('active', s.id === scr[key]); });
+    document.querySelectorAll('#bottomnav .navitem').forEach(function(n){ n.classList.toggle('on', n.dataset.nav === state.hub); });
+    document.querySelectorAll('.hubtabs[data-tabs="acc"] .hubtab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === state.tabs.acc); });
+    document.querySelectorAll('.hubtabs[data-tabs="plan"] .hubtab').forEach(function(b){ b.classList.toggle('on', b.dataset.ptab === state.ptab); });
+    document.querySelectorAll('.ptab').forEach(function(p){ p.hidden = p.id !== 'ptab-'+state.ptab; });
+    document.getElementById('scrim').classList.toggle('on', state.add);
+    document.getElementById('addsheet').classList.toggle('on', state.add);
+    document.getElementById('themeswitch').classList.toggle('on', state.theme === 'dark');
+  }
+
+  /* ---------- Обработчики ---------- */
+  document.querySelectorAll('#bottomnav .navitem').forEach(function(n){
+    n.addEventListener('click', function(){ state.hub = n.dataset.nav; apply(); });
+  });
+  document.getElementById('fabbtn').addEventListener('click', function(){ state.add = true; apply(); });
+  document.getElementById('scrim').addEventListener('click', function(){ state.add = false; apply(); });
+  document.querySelectorAll('.hubtabs[data-tabs="acc"] .hubtab').forEach(function(b){
+    b.addEventListener('click', function(){ state.tabs.acc = b.dataset.tab; apply(); });
+  });
+  document.querySelectorAll('.hubtabs[data-tabs="plan"] .hubtab').forEach(function(b){
+    b.addEventListener('click', function(){ state.ptab = b.dataset.ptab; apply(); });
+  });
+  document.querySelectorAll('#modeseg .segbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.mode = b.dataset.mode;
+      document.querySelectorAll('#modeseg .segbtn').forEach(function(x){ x.classList.toggle('on', x === b); });
+      apply();
+    });
+  });
+  ['catchips','clsfchips'].forEach(function(id){
+    var box = document.getElementById(id);
+    box.querySelectorAll('.chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        box.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === c); });
+      });
+    });
+  });
+  document.querySelectorAll('.periodchips').forEach(function(row){
+    row.querySelectorAll('.pchip').forEach(function(c){
+      c.addEventListener('click', function(){
+        row.querySelectorAll('.pchip').forEach(function(x){ x.classList.toggle('on', x === c); });
+      });
+    });
+  });
+  document.getElementById('themeswitch').addEventListener('click', function(){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark'; apply();
+  });
+
+  /* клавиатура суммы */
+  var amt = '1240';
+  var amtEl = document.getElementById('amountval');
+  function drawAmt(){
+    var p = amt.split(',');
+    var int = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+    amtEl.innerHTML = int + (p[1] !== undefined ? '<b>,'+p[1]+'</b>' : '');
+  }
+  document.querySelectorAll('#keypad .key').forEach(function(k){
+    k.addEventListener('click', function(){
+      if (k.classList.contains('op')) { amt = amt.length > 1 ? amt.slice(0,-1) : '0'; }
+      else if (k.textContent === ',') { if (amt.indexOf(',') < 0) amt += ','; }
+      else { amt = (amt === '0' ? '' : amt) + k.textContent; if (amt.replace(',','').length > 8) amt = amt.slice(0,-1); }
+      drawAmt();
+    });
+  });
+
+  /* свайпы: переключение вкладок хаба */
+  var sx = null, sy = null;
+  var surface = document.querySelector('.app');
+  surface.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  surface.addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
+    var dir = dx < 0 ? 1 : -1;
+    if (state.hub === 'acc'){
+      var tabs = ['home','calendar','operations'];
+      var i = tabs.indexOf(state.tabs.acc) + dir;
+      if (i >= 0 && i < tabs.length){ state.tabs.acc = tabs[i]; apply(); }
+    } else if (state.hub === 'plan'){
+      var pt = ['goals','budgets','recurring'];
+      var j = pt.indexOf(state.ptab) + dir;
+      if (j >= 0 && j < pt.length){ state.ptab = pt[j]; apply(); }
+    }
+  }, {passive:true});
+
+  /* ссылки-заглушки */
+  document.querySelectorAll('a.link, .morerow, .txitem, .acccard, .staticfield, .btnfilled, .iconbtn, .btnstar').forEach(function(el){
+    el.addEventListener('click', function(e){ if (el.tagName === 'A') e.preventDefault(); });
+  });
+
+  /* ---------- Параметры URL (для скриншотов и прямых ссылок) ---------- */
+  var q = new URLSearchParams(location.search);
+  if (q.get('screen')){
+    var s = q.get('screen');
+    var map = { home:'acc/home', calendar:'acc/calendar', operations:'acc/operations',
+                analytics:'ana', planning:'plan', more:'more' };
+    var m = map[s];
+    if (m){ state.hub = m.split('/')[0]; if (m.split('/')[1]) state.tabs.acc = m.split('/')[1]; }
+  }
+  if (q.get('ptab') && ['goals','budgets','recurring'].indexOf(q.get('ptab')) >= 0) state.ptab = q.get('ptab');
+  if (q.get('theme') === 'dark') state.theme = 'dark';
+  if (q.get('add') === '1') state.add = true;
+  if (q.get('day')) state.day = +q.get('day');
+  if (q.get('shot') === '1') document.documentElement.classList.add('shot');
+  if (q.get('shot') === '1' && q.get('add') === '1') document.documentElement.classList.add('addon');
+  if (q.get('mode') && ['expense','income','transfer'].indexOf(q.get('mode'))>=0) state.mode = q.get('mode');
+
+  renderCalendar();
+  renderDayDetail();
+  drawAmt();
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FinTrack Olive 4.0 — базовая тема без привязки к светлой/тёмной.
+         Цвета берутся из values/colors.xml и values-night/colors.xml. -->
+    <style name="Theme.FinTrack.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary -->
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+
+        <!-- Secondary -->
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+
+        <!-- Tertiary -->
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+
+        <!-- Background / surface roles -->
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorOnBackground">@color/md_on_background</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceDim">@color/md_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/md_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/md_inverse_on_surface</item>
+
+        <!-- Shape scale (см. values/shapes.xml) -->
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.FinTrack.CornerSmall</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.FinTrack.CornerMedium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.FinTrack.CornerLarge</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.FinTrack.CornerSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.FinTrack.CornerMedium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.FinTrack.CornerLarge</item>
+
+        <!-- Системный Roboto; отдельный font-файл не требуется -->
+        <item name="fontFamily">sans-serif</item>
+
+        <!-- Карточки: тональная поверхность, радиус 24dp, без тени -->
+        <item name="materialCardViewStyle">@style/Widget.App.CardView</item>
+    </style>
+
+    <!-- ============================================================
+         Selectable color schemes. Scheme-specific item sets live in
+         *.Colors so values-night can override only the status bar flags.
+         ============================================================ -->
+    <style name="Theme.FinTrack.Olive.Colors" parent="Theme.FinTrack.Base">
+        <item name="colorPrimary">@color/olive_primary</item>
+        <item name="colorOnPrimary">@color/olive_on_primary</item>
+        <item name="colorPrimaryContainer">@color/olive_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/olive_on_primary_container</item>
+        <item name="colorSecondary">@color/olive_secondary</item>
+        <item name="colorOnSecondary">@color/olive_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/olive_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/olive_on_secondary_container</item>
+        <item name="colorTertiary">@color/olive_tertiary</item>
+        <item name="colorOnTertiary">@color/olive_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/olive_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/olive_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/olive_background</item>
+        <item name="colorOnBackground">@color/olive_on_background</item>
+        <item name="colorSurface">@color/olive_surface</item>
+        <item name="colorOnSurface">@color/olive_on_surface</item>
+        <item name="colorSurfaceDim">@color/olive_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/olive_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/olive_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/olive_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/olive_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/olive_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/olive_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/olive_on_surface_variant</item>
+        <item name="colorOutline">@color/olive_outline</item>
+        <item name="colorOutlineVariant">@color/olive_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/olive_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/olive_inverse_on_surface</item>
+    </style>
+
+    <style name="Theme.FinTrack.Blue.Colors" parent="Theme.FinTrack.Base">
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorOnPrimary">@color/blue_on_primary</item>
+        <item name="colorPrimaryContainer">@color/blue_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/blue_on_primary_container</item>
+        <item name="colorSecondary">@color/blue_secondary</item>
+        <item name="colorOnSecondary">@color/blue_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/blue_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/blue_on_secondary_container</item>
+        <item name="colorTertiary">@color/blue_tertiary</item>
+        <item name="colorOnTertiary">@color/blue_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/blue_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/blue_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/blue_background</item>
+        <item name="colorOnBackground">@color/blue_on_background</item>
+        <item name="colorSurface">@color/blue_surface</item>
+        <item name="colorOnSurface">@color/blue_on_surface</item>
+        <item name="colorSurfaceDim">@color/blue_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/blue_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/blue_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/blue_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/blue_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/blue_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/blue_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/blue_on_surface_variant</item>
+        <item name="colorOutline">@color/blue_outline</item>
+        <item name="colorOutlineVariant">@color/blue_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/blue_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/blue_inverse_on_surface</item>
+    </style>
+
+    <style name="Theme.FinTrack.Purple.Colors" parent="Theme.FinTrack.Base">
+        <item name="colorPrimary">@color/purple_primary</item>
+        <item name="colorOnPrimary">@color/purple_on_primary</item>
+        <item name="colorPrimaryContainer">@color/purple_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/purple_on_primary_container</item>
+        <item name="colorSecondary">@color/purple_secondary</item>
+        <item name="colorOnSecondary">@color/purple_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/purple_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/purple_on_secondary_container</item>
+        <item name="colorTertiary">@color/purple_tertiary</item>
+        <item name="colorOnTertiary">@color/purple_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/purple_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/purple_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/purple_background</item>
+        <item name="colorOnBackground">@color/purple_on_background</item>
+        <item name="colorSurface">@color/purple_surface</item>
+        <item name="colorOnSurface">@color/purple_on_surface</item>
+        <item name="colorSurfaceDim">@color/purple_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/purple_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/purple_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/purple_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/purple_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/purple_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/purple_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/purple_on_surface_variant</item>
+        <item name="colorOutline">@color/purple_outline</item>
+        <item name="colorOutlineVariant">@color/purple_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/purple_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/purple_inverse_on_surface</item>
+    </style>
+
+    <style name="Theme.FinTrack.Olive" parent="Theme.FinTrack.Olive.Colors">
+        <item name="android:statusBarColor">@color/olive_background</item>
+        <item name="android:navigationBarColor">@color/olive_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.FinTrack.Blue" parent="Theme.FinTrack.Blue.Colors">
+        <item name="android:statusBarColor">@color/blue_background</item>
+        <item name="android:navigationBarColor">@color/blue_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.FinTrack.Purple" parent="Theme.FinTrack.Purple.Colors">
+        <item name="android:statusBarColor">@color/purple_background</item>
+        <item name="android:navigationBarColor">@color/purple_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.FinTrack.System" parent="Theme.FinTrack.Olive" />
+
+    <!-- Compatibility alias for legacy screens and the manifest. -->
+    <style name="Theme.FinTrack" parent="Theme.FinTrack.Olive" />
+    <style name="AppTheme" parent="Theme.FinTrack" />
+
+    <style name="Widget.App.CardView" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardBackgroundColor">@color/md_surface_container_low</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+</resources>

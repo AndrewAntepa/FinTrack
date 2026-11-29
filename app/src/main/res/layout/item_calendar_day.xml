@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/dayNumber"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:gravity="center"
+        android:text="1"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:id="@+id/dayDots"
+        android:layout_width="wrap_content"
+        android:layout_height="7dp"
+        android:layout_marginTop="1dp"
+        android:gravity="center"
+        android:orientation="horizontal" />
+</LinearLayout>

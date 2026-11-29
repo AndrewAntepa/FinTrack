@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/debtHistoryDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="01.01.2026"
+            android:textAppearance="@style/TextAppearance.FinTrack.TitleM"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/debtHistoryAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Карта"
+            android:textAppearance="@style/TextAppearance.FinTrack.BodyS"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/debtHistoryAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:text="0,00 ₽"
+        android:textAppearance="@style/TextAppearance.FinTrack.Numeric"
+        android:textColor="@color/fin_income" />
+</LinearLayout>

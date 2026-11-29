@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/actionAvatar"
+        android:title="Профиль"
+        app:actionLayout="@layout/toolbar_avatar_ft"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/actionNotifications"
+        android:icon="@drawable/ic_notifications"
+        android:iconTint="?attr/colorOnSurfaceVariant"
+        android:title="Уведомления"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/actionSync"
+        android:icon="@drawable/ic_sync"
+        android:iconTint="?attr/colorOnSurfaceVariant"
+        android:title="Синхронизация"
+        app:showAsAction="always" />
+</menu>

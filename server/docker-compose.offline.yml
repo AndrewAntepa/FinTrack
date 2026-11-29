@@ -1,0 +1,22 @@
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5433:5432"
+
+  api:
+    ports: !override
+      # Порт 18080 доступен только через Tailscale (tailscale serve).
+      # Для локальной сети закрыт: Docker публикует его только на loopback.
+      - "127.0.0.1:18080:8080"
+    build:
+      context: .
+      dockerfile: Dockerfile.prebuilt
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      ENABLE_AI: "true"
+      OLLAMA_BASE_URL: "http://172.17.0.1:11434"
+      OLLAMA_MODEL: "gemma3:1b"
+      AI_TIMEOUT: "240s"
+      AI_ANALYSIS_TIMEOUT: "300s"
+      AI_MAX_CONCURRENCY: "1"

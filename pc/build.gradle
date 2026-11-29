@@ -1,0 +1,207 @@
+plugins {
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'com.andrew.fintrack'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+javafx {
+    version = '21.0.5'
+    modules = ['javafx.controls']
+}
+
+dependencies {
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+application {
+    mainClass = 'com.andrew.fintrack.pc.Launcher'
+}
+
+// Fixed jar name so jpackage always finds the application jar in installDist/lib.
+tasks.named('jar') {
+    archiveFileName = 'fintrack-pc.jar'
+}
+
+// ---------------------------------------------------------------------------
+// Native installers (jpackage)
+// ---------------------------------------------------------------------------
+
+def appName = 'FinTrack'
+def installerVersion = '1.0.0'
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+def isLinux = System.getProperty('os.name').toLowerCase().contains('linux')
+def jpackageFile = file("${System.getProperty('java.home')}/bin/jpackage${isWindows ? '.exe' : ''}")
+def appImageDir = layout.buildDirectory.dir('jpackage-app-image')
+def installerDir = layout.buildDirectory.dir('jpackage')
+
+def wixCandidates = []
+def wixEnv = System.getenv('WIX')
+if (wixEnv) {
+    wixCandidates << file(wixEnv)
+    wixCandidates << file("${wixEnv}/bin")
+}
+[
+        'C:/Program Files (x86)/WiX Toolset v3.11/bin',
+        'C:/Program Files (x86)/WiX Toolset v3.14/bin',
+        'C:/Program Files/WiX Toolset v3.11/bin',
+        'C:/Program Files/WiX Toolset v3.14/bin'
+].each { wixCandidates << file(it) }
+
+def wixBin = wixCandidates.find { dir ->
+    dir != null && dir.isDirectory() &&
+            new File(dir, 'candle.exe').isFile() &&
+            new File(dir, 'light.exe').isFile()
+}
+def wixOnPath = (System.getenv('PATH') ?: '').split(File.pathSeparator).any { dir ->
+    new File(dir, 'candle.exe').isFile() && new File(dir, 'light.exe').isFile()
+}
+
+def checkJpackage = {
+    if (!jpackageFile.isFile()) {
+        throw new GradleException("jpackage not found at ${jpackageFile}. Используйте JDK 21 (jpackage входит в JDK).")
+    }
+}
+
+tasks.register('jpackageMsi', Exec) {
+    group = 'distribution'
+    description = 'Builds a Windows MSI installer with jpackage (requires WiX Toolset 3.x).'
+    dependsOn 'installDist'
+
+    doFirst {
+        if (!isWindows) {
+            throw new GradleException('jpackageMsi доступен только на Windows. Для Linux используйте jpackageDeb.')
+        }
+        checkJpackage()
+        if (wixBin == null && !wixOnPath) {
+            throw new GradleException(
+                    'WiX Toolset not found. Install WiX 3.11.2 from ' +
+                            'https://github.com/wixtoolset/wix3/releases and make sure candle.exe/light.exe ' +
+                            'are on PATH, or set WIX to the WiX installation directory.')
+        }
+        delete installerDir.get().asFile
+    }
+
+    if (wixBin != null) {
+        environment 'PATH', "${wixBin}${File.pathSeparator}${System.getenv('PATH') ?: ''}"
+    }
+
+    commandLine = [
+            jpackageFile.absolutePath,
+            '--type', 'msi',
+            '--name', appName,
+            '--app-version', installerVersion,
+            '--vendor', 'FinTrack',
+            '--description', 'FinTrack desktop client',
+            '--input', layout.buildDirectory.dir('install/fintrack-pc/lib').get().asFile.absolutePath,
+            '--main-jar', 'fintrack-pc.jar',
+            '--main-class', 'com.andrew.fintrack.pc.Launcher',
+            // TLS for Tailscale Funnel / Let's Encrypt ECDSA certificates.
+            // jlink omits providers that jdeps cannot see, so add them explicitly.
+            '--add-modules', 'java.se,jdk.unsupported,jdk.unsupported.desktop,jdk.localedata,jdk.charsets,jdk.zipfs,jdk.jfr,jdk.crypto.ec,jdk.crypto.cryptoki',
+            '--icon', file('src/main/resources/icon.ico').absolutePath,
+            '--dest', installerDir.get().asFile.absolutePath,
+            '--win-menu',
+            '--win-shortcut',
+            '--win-dir-chooser',
+            '--java-options', '-Dfile.encoding=UTF-8'
+    ]
+}
+
+tasks.register('jpackageDeb', Exec) {
+    group = 'distribution'
+    description = 'Builds a Linux .deb installer with jpackage (requires dpkg-deb and fakeroot).'
+    dependsOn 'installDist'
+
+    doFirst {
+        if (!isLinux) {
+            throw new GradleException('jpackageDeb доступен только на Linux. Для Windows используйте jpackageMsi.')
+        }
+        checkJpackage()
+        if (!new File('/usr/bin/dpkg-deb').isFile()) {
+            throw new GradleException('dpkg-deb not found. Install dpkg (Debian/Ubuntu) to build a .deb.')
+        }
+        if (!new File('/usr/bin/fakeroot').isFile()) {
+            throw new GradleException('fakeroot not found. Install it with: sudo apt install fakeroot')
+        }
+        delete installerDir.get().asFile
+    }
+
+    commandLine = [
+            jpackageFile.absolutePath,
+            '--type', 'deb',
+            '--name', appName,
+            '--app-version', installerVersion,
+            '--vendor', 'FinTrack',
+            '--description', 'FinTrack desktop client',
+            '--input', layout.buildDirectory.dir('install/fintrack-pc/lib').get().asFile.absolutePath,
+            '--main-jar', 'fintrack-pc.jar',
+            '--main-class', 'com.andrew.fintrack.pc.Launcher',
+            // TLS for Tailscale Funnel / Let's Encrypt ECDSA certificates.
+            // jlink omits providers that jdeps cannot see, so add them explicitly.
+            '--add-modules', 'java.se,jdk.unsupported,jdk.unsupported.desktop,jdk.localedata,jdk.charsets,jdk.zipfs,jdk.jfr,jdk.crypto.ec,jdk.crypto.cryptoki',
+            '--icon', file('src/main/resources/icon.png').absolutePath,
+            '--dest', installerDir.get().asFile.absolutePath,
+            '--linux-package-name', 'fintrack',
+            '--linux-menu-group', 'Utility',
+            '--linux-shortcut',
+            '--linux-deb-maintainer', 'fintrack@example.com',
+            '--java-options', '-Dfile.encoding=UTF-8'
+    ]
+}
+
+// Runs without WiX/dpkg and is useful for verifying the bundled runtime locally.
+tasks.register('jpackageAppImage', Exec) {
+    group = 'distribution'
+    description = 'Builds a runnable app image with jpackage (no WiX/dpkg required).'
+    dependsOn 'installDist'
+
+    doFirst {
+        checkJpackage()
+        delete appImageDir.get().asFile
+    }
+
+    commandLine = [
+            jpackageFile.absolutePath,
+            '--type', 'app-image',
+            '--name', appName,
+            '--app-version', installerVersion,
+            '--vendor', 'FinTrack',
+            '--description', 'FinTrack desktop client',
+            '--input', layout.buildDirectory.dir('install/fintrack-pc/lib').get().asFile.absolutePath,
+            '--main-jar', 'fintrack-pc.jar',
+            '--main-class', 'com.andrew.fintrack.pc.Launcher',
+            // TLS for Tailscale Funnel / Let's Encrypt ECDSA certificates.
+            // jlink omits providers that jdeps cannot see, so add them explicitly.
+            '--add-modules', 'java.se,jdk.unsupported,jdk.unsupported.desktop,jdk.localedata,jdk.charsets,jdk.zipfs,jdk.jfr,jdk.crypto.ec,jdk.crypto.cryptoki',
+            '--icon', file(isWindows ? 'src/main/resources/icon.ico' : 'src/main/resources/icon.png').absolutePath,
+            '--dest', appImageDir.get().asFile.absolutePath,
+            '--java-options', '-Dfile.encoding=UTF-8'
+    ]
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnit()
+}
