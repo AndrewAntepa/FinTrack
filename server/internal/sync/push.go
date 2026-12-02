@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/andrew/fintrack/server/internal/accounts"
 	"github.com/andrew/fintrack/server/internal/debts"
@@ -1624,6 +1625,12 @@ func (s *Service) applyCategory(ctx context.Context, tx pgx.Tx, userID string, o
 		if data.Name == nil || strings.TrimSpace(*data.Name) == "" {
 			return rejected(op.OperationID, "validation_error", "name is required"), "", false, nil
 		}
+		if utf8.RuneCountInString(strings.TrimSpace(*data.Name)) > 80 {
+			return rejected(op.OperationID, "validation_error", "name is too long"), "", false, nil
+		}
+		if syncMetaTooLong(data.Icon, data.Color) {
+			return rejected(op.OperationID, "validation_error", "icon or color is too long"), "", false, nil
+		}
 		categoryType := ""
 		if data.Type != nil {
 			categoryType = strings.ToLower(strings.TrimSpace(*data.Type))
@@ -1701,16 +1708,25 @@ func (s *Service) applyCategory(ctx context.Context, tx pgx.Tx, userID string, o
 			if data.Name == nil || strings.TrimSpace(*data.Name) == "" {
 				return rejected(op.OperationID, "validation_error", "name cannot be empty"), "", false, nil
 			}
+			if utf8.RuneCountInString(strings.TrimSpace(*data.Name)) > 80 {
+				return rejected(op.OperationID, "validation_error", "name is too long"), "", false, nil
+			}
 			sets = append(sets, fmt.Sprintf("name = $%d", index))
 			args = append(args, strings.TrimSpace(*data.Name))
 			index++
 		}
 		if hasKey(fields, "icon") {
+			if syncMetaTooLong(data.Icon, nil) {
+				return rejected(op.OperationID, "validation_error", "icon is too long"), "", false, nil
+			}
 			sets = append(sets, fmt.Sprintf("icon = $%d", index))
 			args = append(args, emptyToNil(data.Icon))
 			index++
 		}
 		if hasKey(fields, "color") {
+			if syncMetaTooLong(nil, data.Color) {
+				return rejected(op.OperationID, "validation_error", "color is too long"), "", false, nil
+			}
 			sets = append(sets, fmt.Sprintf("color = $%d", index))
 			args = append(args, emptyToNil(data.Color))
 			index++
@@ -2501,6 +2517,11 @@ func emptyToNil(value *string) *string {
 		return nil
 	}
 	return &trimmed
+}
+
+func syncMetaTooLong(icon, color *string) bool {
+	return (icon != nil && utf8.RuneCountInString(*icon) > 32) ||
+		(color != nil && utf8.RuneCountInString(*color) > 32)
 }
 
 func int32Value(value *int32) int32 {

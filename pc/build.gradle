@@ -53,17 +53,19 @@ def appImageDir = layout.buildDirectory.dir('jpackage-app-image')
 def installerDir = layout.buildDirectory.dir('jpackage')
 
 def wixCandidates = []
-def wixEnv = System.getenv('WIX')
-if (wixEnv) {
-    wixCandidates << file(wixEnv)
-    wixCandidates << file("${wixEnv}/bin")
+if (isWindows) {
+    def wixEnv = System.getenv('WIX')
+    if (wixEnv) {
+        wixCandidates << file(wixEnv)
+        wixCandidates << file("${wixEnv}/bin")
+    }
+    [
+            'C:/Program Files (x86)/WiX Toolset v3.11/bin',
+            'C:/Program Files (x86)/WiX Toolset v3.14/bin',
+            'C:/Program Files/WiX Toolset v3.11/bin',
+            'C:/Program Files/WiX Toolset v3.14/bin'
+    ].each { wixCandidates << file(it) }
 }
-[
-        'C:/Program Files (x86)/WiX Toolset v3.11/bin',
-        'C:/Program Files (x86)/WiX Toolset v3.14/bin',
-        'C:/Program Files/WiX Toolset v3.11/bin',
-        'C:/Program Files/WiX Toolset v3.14/bin'
-].each { wixCandidates << file(it) }
 
 def wixBin = wixCandidates.find { dir ->
     dir != null && dir.isDirectory() &&

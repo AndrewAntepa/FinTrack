@@ -258,6 +258,34 @@ func TestSyncPushDeviceMismatch(t *testing.T) {
 	}
 }
 
+func TestSyncPushRejectsTooManyOperations(t *testing.T) {
+	handler := testSyncHandler(&fakeSyncService{})
+
+	var body strings.Builder
+	body.WriteString(`{"operations":[`)
+	for i := 0; i < maxSyncPushOperations+1; i++ {
+		if i > 0 {
+			body.WriteByte(',')
+		}
+		body.WriteString(`{}`)
+	}
+	body.WriteString(`]}`)
+
+	request := httptest.NewRequest(http.MethodPost, "/api/v1/sync/push",
+		strings.NewReader(body.String()))
+	request = withIdentity(request, "00000000-0000-0000-0000-000000000001")
+	recorder := httptest.NewRecorder()
+
+	handler.Push(recorder, request)
+
+	if recorder.Code != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", recorder.Code)
+	}
+	if body := decodeSyncError(t, recorder); body.Error != "invalid_request" {
+		t.Fatalf("error = %q, want invalid_request", body.Error)
+	}
+}
+
 func TestSyncPushInvalidBody(t *testing.T) {
 	handler := testSyncHandler(&fakeSyncService{})
 

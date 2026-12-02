@@ -12,6 +12,12 @@
   <img alt="Local AI" src="https://img.shields.io/badge/AI-Ollama-D8E8B8?labelColor=435427">
 </p>
 
+<p align="center">
+  <a href="https://github.com/AndrewAntepa/FinTrack/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/AndrewAntepa/FinTrack/actions/workflows/ci.yml/badge.svg">
+  </a>
+</p>
+
 # FinTrack
 
 **FinTrack** — self-hosted система учёта личных финансов: Android-приложение,
@@ -255,6 +261,9 @@ EXTERNAL_RETENTION_DAYS=30
   между вашими устройствами и вашим сервером.
 - **Бэкапы шифруются на вашей стороне** при передаче в облако (`rclone`
   remote, `age`/`gpg` при необходимости).
+- **Статус аудита:** FinTrack — self-hosted решение для личного учёта. Проект
+  не проходил внешний сертифицированный финтех-аудит; используйте его на свой
+  риск, проверяйте резервные копии и обновления.
 
 ---
 
@@ -271,10 +280,26 @@ EXTERNAL_RETENTION_DAYS=30
 
 ## Статус проекта
 
-- Android: Olive 4.0, offline-first, категории, ИИ-анализ, статус синхронизации.
-- Сервер: все CRUD-эндпоинты, sync pull/push, rate limiting, ИИ на Ollama.
-- ПК: JavaFX-клиент, HTTPS, категории с сервера, `.msi`-установщик.
-- Инфраструктура: Docker Compose, systemd, Tailscale, бэкапы в облако/USB.
+### Реализовано
+
+- **Android:** Olive 4.0, offline-first SQLite + `outbox`, push/pull синхронизация,
+  статус доставки и очистка очереди, редактор категорий, склейка переводов
+  «Счёт А → Счёт Б», ИИ-анализ расходов, бюджеты, цели, долги, регулярные платежи.
+- **Сервер:** REST API на Go, PostgreSQL, все CRUD-эндпоинты, sync pull/push,
+  серверный scheduler регулярных платежей, категории, rate limiting pairing,
+  локальный ИИ на Ollama с детерминированным fallback.
+- **ПК:** JavaFX-клиент в стиле Olive 4.0, REST-протокол, персонализированные
+  категории с сервера, HTTPS, `.msi`-установщик со встроенной JRE.
+- **Инфраструктура:** Docker Compose, systemd, Tailscale/HTTPS, бэкапы
+  PostgreSQL с выгрузкой в облако/USB, GitHub Actions CI.
+
+### В планах
+
+- Расширенная аналитика на ПК и сервере: произвольные периоды, тренды и
+  сравнительные отчёты по категориям.
+- Автоматический end-to-end прогон с PostgreSQL в CI (сейчас интеграционные
+  тесты запускаются при наличии `TEST_DATABASE_URL`).
+- Мультивалютность и push-уведомления.
 
 Проект развивается как personal self-hosted решение. Если вам близок подход
 «мои финансы — на моём сервере», issues и идеи приветствуются.

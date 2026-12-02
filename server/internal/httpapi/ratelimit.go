@@ -17,22 +17,33 @@ type pairingRateLimiter struct {
 	attempts    map[string][]time.Time
 	limit       int
 	window      time.Duration
+	maxEntries  int
 	lastCleanup time.Time
 	now         func() time.Time
 }
 
+const defaultPairingRateLimitEntries = 10000
+
 func newPairingRateLimiter(limit int, window time.Duration) *pairingRateLimiter {
+	return newPairingRateLimiterWithCapacity(limit, window, defaultPairingRateLimitEntries)
+}
+
+func newPairingRateLimiterWithCapacity(limit int, window time.Duration, maxEntries int) *pairingRateLimiter {
 	if limit <= 0 {
 		limit = 5
 	}
 	if window <= 0 {
 		window = 5 * time.Minute
 	}
+	if maxEntries <= 0 {
+		maxEntries = defaultPairingRateLimitEntries
+	}
 	return &pairingRateLimiter{
-		attempts: make(map[string][]time.Time),
-		limit:    limit,
-		window:   window,
-		now:      time.Now,
+		attempts:   make(map[string][]time.Time),
+		limit:      limit,
+		window:     window,
+		maxEntries: maxEntries,
+		now:        time.Now,
 	}
 }
 
@@ -59,6 +70,15 @@ func (l *pairingRateLimiter) allow(ip string) (bool, time.Duration) {
 		}
 	}
 	recent = pruned
+
+	// Bound the table when an attacker rotates IPs. Evicting a random entry is
+	// O(1); an old entry is re-created on the next attempt if needed.
+	if _, exists := l.attempts[ip]; !exists && len(l.attempts) >= l.maxEntries {
+		for victim := range l.attempts {
+			delete(l.attempts, victim)
+			break
+		}
+	}
 	l.attempts[ip] = recent
 
 	if len(recent) >= l.limit {
@@ -114,7 +134,9 @@ func (l *pairingRateLimiter) Middleware() func(http.Handler) http.Handler {
 
 // clientIP resolves the real client address. Requests coming from loopback or
 // a private network (local Docker / tailscaled proxy) may carry the original
-// client in X-Forwarded-For; otherwise RemoteAddr is used.
+// client in X-Forwarded-For; otherwise RemoteAddr is used. The last valid entry
+// is used: it is the address appended by the trusted local proxy, so a
+// client-supplied prefix cannot be used to bypass the limiter.
 func clientIP(r *http.Request) string {
 	host := r.RemoteAddr
 	if h, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
@@ -125,9 +147,11 @@ func clientIP(r *http.Request) string {
 	if ip != nil && (ip.IsLoopback() || ip.IsPrivate()) {
 		forwarded := r.Header.Get("X-Forwarded-For")
 		if forwarded != "" {
-			first := strings.TrimSpace(strings.Split(forwarded, ",")[0])
-			if candidate := parseIP(first); candidate != nil {
-				return candidate.String()
+			parts := strings.Split(forwarded, ",")
+			for i := len(parts) - 1; i >= 0; i-- {
+				if candidate := parseIP(parts[i]); candidate != nil {
+					return candidate.String()
+				}
 			}
 		}
 	}

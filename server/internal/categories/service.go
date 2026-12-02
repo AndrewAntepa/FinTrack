@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -16,6 +17,11 @@ var (
 	ErrNotFound   = errors.New("category not found")
 	ErrValidation = errors.New("validation error")
 	ErrNameExists = errors.New("category name already exists")
+)
+
+const (
+	maxCategoryNameRunes = 80
+	maxCategoryMetaRunes = 32
 )
 
 // Category is a user-defined expense or income category.
@@ -112,12 +118,18 @@ func (s *Service) Create(ctx context.Context, userID string, input CreateInput) 
 	if name == "" {
 		return Category{}, fmt.Errorf("%w: name is required", ErrValidation)
 	}
+	if utf8.RuneCountInString(name) > maxCategoryNameRunes {
+		return Category{}, fmt.Errorf("%w: name is too long", ErrValidation)
+	}
 	categoryType, err := normalizeType(input.Type)
 	if err != nil {
 		return Category{}, err
 	}
 	icon := normalizeOptionalString(input.Icon)
 	color := normalizeOptionalString(input.Color)
+	if invalidCategoryMeta(icon, color) {
+		return Category{}, fmt.Errorf("%w: icon or color is too long", ErrValidation)
+	}
 
 	exists, err := s.nameExists(ctx, userID, name, categoryType, "")
 	if err != nil {
@@ -156,6 +168,9 @@ func (s *Service) Patch(ctx context.Context, userID, categoryID string, input Pa
 		if value == "" {
 			return Category{}, fmt.Errorf("%w: name cannot be empty", ErrValidation)
 		}
+		if utf8.RuneCountInString(value) > maxCategoryNameRunes {
+			return Category{}, fmt.Errorf("%w: name is too long", ErrValidation)
+		}
 		var categoryType string
 		err := s.pool.QueryRow(ctx, `
 			SELECT type FROM categories
@@ -179,13 +194,21 @@ func (s *Service) Patch(ctx context.Context, userID, categoryID string, input Pa
 		index++
 	}
 	if input.Icon != nil {
+		icon := normalizeOptionalString(input.Icon)
+		if invalidMeta(icon) {
+			return Category{}, fmt.Errorf("%w: icon is too long", ErrValidation)
+		}
 		sets = append(sets, fmt.Sprintf("icon = $%d", index))
-		args = append(args, normalizeOptionalString(input.Icon))
+		args = append(args, icon)
 		index++
 	}
 	if input.Color != nil {
+		color := normalizeOptionalString(input.Color)
+		if invalidMeta(color) {
+			return Category{}, fmt.Errorf("%w: color is too long", ErrValidation)
+		}
 		sets = append(sets, fmt.Sprintf("color = $%d", index))
-		args = append(args, normalizeOptionalString(input.Color))
+		args = append(args, color)
 		index++
 	}
 	if input.SortOrder != nil {
@@ -294,6 +317,14 @@ func normalizeOptionalString(value *string) *string {
 		return nil
 	}
 	return &normalized
+}
+
+func invalidCategoryMeta(icon, color *string) bool {
+	return invalidMeta(icon) || invalidMeta(color)
+}
+
+func invalidMeta(value *string) bool {
+	return value != nil && utf8.RuneCountInString(*value) > maxCategoryMetaRunes
 }
 
 func nullableUUID(value string) *string {

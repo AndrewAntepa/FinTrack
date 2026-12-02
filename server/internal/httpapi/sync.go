@@ -37,6 +37,8 @@ type syncErrorResponse struct {
 	Message string `json:"message"`
 }
 
+const maxSyncPushOperations = 500
+
 // Pull returns changes newer than the supplied cursor.
 func (h *SyncHandler) Pull(w http.ResponseWriter, r *http.Request) {
 	identity, ok := IdentityFromContext(r.Context())
@@ -109,6 +111,10 @@ func (h *SyncHandler) Push(w http.ResponseWriter, r *http.Request) {
 			writeSyncError(w, http.StatusBadRequest, "invalid_request", "device_id does not match the authenticated device")
 			return
 		}
+	}
+	if len(request.Operations) > maxSyncPushOperations {
+		writeSyncError(w, http.StatusBadRequest, "invalid_request", "too many operations in one batch")
+		return
 	}
 
 	result, err := h.service.Push(r.Context(), identity.UserID, identity.DeviceID, request.Operations)
